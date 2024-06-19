@@ -16,7 +16,8 @@ impl FromStr for Variable {
 
 impl From<StopBecause> for RulerError {
     fn from(value: StopBecause) -> Self {
-        RulerError::syntax_error(value, 0, 0)
+        let range = value.range();
+        RulerError::syntax_error(value, range.start, range.end)
     }
 }
 
