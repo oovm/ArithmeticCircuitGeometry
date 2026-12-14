@@ -5,6 +5,10 @@ on:
     branches: [ master, dev ]
     paths:
       - 'projects/arithmetic-circuit-geometry.ts/**'
+      - 'projects/arithmetic-circuit-geometry.rs/**'
+      - 'specifications/fixtures/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
       - 'package.json'
       - 'package-lock.json'
       - '.github/workflows/ts.yml'
@@ -12,18 +16,26 @@ on:
     branches: [ master, dev ]
     paths:
       - 'projects/arithmetic-circuit-geometry.ts/**'
+      - 'projects/arithmetic-circuit-geometry.rs/**'
+      - 'specifications/fixtures/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
       - 'package.json'
       - 'package-lock.json'
       - '.github/workflows/ts.yml'
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: rustup toolchain install stable
       - name: Install
         run: npm ci
       - name: Typecheck, build and test

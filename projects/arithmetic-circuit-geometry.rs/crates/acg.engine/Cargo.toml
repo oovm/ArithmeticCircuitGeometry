@@ -1,8 +1,9 @@
 [package]
-name = "acg-cli"
+name = "acg-engine"
 version = "0.1.0"
 edition = "2021"
 publish = false
+autobins = false
 
 [dependencies]
 acg-core.workspace = true

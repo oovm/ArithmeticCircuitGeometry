@@ -1,0 +1,7 @@
+{
+    "cli": {
+        "intro": "Replay finite circuit experiments and audit their evidence.",
+        "replay": "Replay a case from a JSON file",
+        "audit": "Run the built-in equality checks"
+    }
+}

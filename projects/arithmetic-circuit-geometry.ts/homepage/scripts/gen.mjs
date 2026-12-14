@@ -1,6 +1,6 @@
-// 离线结果生成：调用 acg-cli 的 audit 输出与 blueprint 索引，落到 data/。
+// 离线结果生成：调用 ACG SDK 的 audit 输出与 blueprint 索引，落到 data/。
 // 页面只读取本目录产物，不在浏览器中推断证明状态。
-import { execFileSync } from "node:child_process";
+import { audit } from "../../packages/acg/dist/index.js";
 import { mkdirSync, writeFileSync, copyFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,9 +10,7 @@ const root = join(here, "..", "..", "..", "..");
 const data = join(here, "..", "data");
 mkdirSync(data, { recursive: true });
 
-const audit = execFileSync("cargo", ["run", "--quiet", "--manifest-path",
-    join(root, "Cargo.toml"), "--", "audit"], { encoding: "utf8" });
-writeFileSync(join(data, "audit.json"), audit.trimEnd() + "\n");
+writeFileSync(join(data, "audit.json"), JSON.stringify(audit(), null, 2) + "\n");
 
 copyFileSync(join(root, "documentation", "blueprint", "index.json"),
     join(data, "blueprint.json"));

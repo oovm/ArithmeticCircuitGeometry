@@ -29,7 +29,18 @@ ArithmeticCircuitGeometry/
 - **Rust** carries finite protocol execution, resource-conversion enumeration,
   counterexample search and certificate checking.
 - **TypeScript** carries the SDK, the online textbook and interactive
-  experiments, reusing Rust through WASM or offline results.
+  experiments. The single command, `acg`, loads the Rust Node-API library.
+
+```sh
+npm ci
+npm run build:native --workspace acg-sdk
+npm run build --workspace acg-sdk
+npm exec -- acg replay specifications/fixtures/eq-2-send-all.json
+npm exec -- acg audit
+```
+
+`npm run gen --workspace acg-homepage` refreshes the offline audit from the
+same SDK.
 
 ## Emoji Comment
 

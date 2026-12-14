@@ -8,10 +8,22 @@
     "scripts": {
         "build": "tsc -p tsconfig.json",
         "typecheck": "tsc -p tsconfig.json --noEmit",
-        "test": "npm run build && node --test dist/test.js"
+        "test": "npm run build:native && npm run build && node --test dist/test.js",
+        "build:native": "node scripts/build-native.mjs"
     },
     "devDependencies": {
         "@types/node": "^22.10.0",
         "typescript": "^5.7.0"
+    },
+    "bin": {
+        "acg": "./dist/cli.js"
+    },
+    "files": [
+        "dist",
+        "native/acg.node",
+        "locales"
+    ],
+    "dependencies": {
+        "@wae/commander": "0.0.6"
     }
 }

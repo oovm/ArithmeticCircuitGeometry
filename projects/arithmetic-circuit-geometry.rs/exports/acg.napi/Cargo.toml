@@ -1,0 +1,14 @@
+[package]
+name = "acg-napi"
+version = "0.1.0"
+edition = "2024"
+publish = false
+autobins = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+acg.workspace = true
+serde_json.workspace = true
+wae.workspace = true

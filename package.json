@@ -1,7 +1,8 @@
 {
     "private": true,
     "workspaces": [
-        "projects/arithmetic-circuit-geometry.ts/*"
+        "projects/arithmetic-circuit-geometry.ts/packages/*",
+        "projects/arithmetic-circuit-geometry.ts/homepage"
     ],
     "scripts": {
         "doc": "cargo doc --no-deps --all-features",

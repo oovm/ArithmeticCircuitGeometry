@@ -1,44 +1,11 @@
-//! `acg` 命令行：读取 `acg.case/v1` 实例，输出 `acg.result/v1` 结果。
-//!
-//! 用法：
-//! - `acg run <fixture.json>`：执行单个实例。
-//! - `acg audit`：运行内置 M0 对照（恒等协议重放 + 一比特穷举扫描）。
+//! Orchestrates checked finite experiments.
 
 use acg_core::case::{Case, Failure, Outcome, Scope};
 use acg_core::equality::{adversarial_pair, domain_size, truth_value};
 use acg_search::sweep;
-use std::process::ExitCode;
-
-fn main() -> ExitCode {
-    let args: Vec<String> = std::env::args().skip(1).collect();
-    let result = match args.as_slice() {
-        [cmd, path] if cmd == "run" => run_file(path),
-        [cmd] if cmd == "audit" => audit(),
-        _ => {
-            eprintln!("usage: acg run <fixture.json> | acg audit");
-            return ExitCode::FAILURE;
-        }
-    };
-    match result {
-        Ok(json) => {
-            println!("{json}");
-            ExitCode::SUCCESS
-        }
-        Err(message) => {
-            eprintln!("error: {message}");
-            ExitCode::FAILURE
-        }
-    }
-}
-
-fn run_file(path: &str) -> Result<String, String> {
-    let text = std::fs::read_to_string(path).map_err(|e| format!("读取 {path} 失败: {e}"))?;
-    let case: Case = serde_json::from_str(&text).map_err(|e| format!("解析失败: {e}"))?;
-    run_case(&case).map(|o| serde_json::to_string_pretty(&o).unwrap())
-}
 
 /// 执行一个已校验实例：精确重放或反例搜索。
-pub fn run_case(case: &Case) -> Result<Outcome, String> {
+pub fn replay(case: &Case) -> Result<Outcome, String> {
     case.validate()?;
     let encode = case.encoding_table();
     let domain = domain_size(case.task.width);
@@ -49,7 +16,7 @@ pub fn run_case(case: &Case) -> Result<Outcome, String> {
     if let Some(pair) = adversarial_pair(&encode) {
         // 碰撞存在：任何解码器都会在候选对之一上出错，报首个失败输入。
         outcome.scope = Scope::Counterexample;
-        outcome.worst_cost_bits = case.task.width.max(1);
+        outcome.worst_cost_bits = 1;
         outcome.first_failure = Some(Failure {
             alice: pair.force_false.0,
             bob: pair.force_false.1,
@@ -91,11 +58,13 @@ pub fn run_case(case: &Case) -> Result<Outcome, String> {
 }
 
 /// 内置 M0 审计：正例（发全部输入）与反例（只发首位）+ 16 表穷举对照。
-fn audit() -> Result<String, String> {
-    let identity: Case = serde_json::from_str(include_str!("../fixtures/eq-2-send-all.json")).map_err(|e| e.to_string())?;
-    let first_bit: Case = serde_json::from_str(include_str!("../fixtures/eq-2-first-bit.json")).map_err(|e| e.to_string())?;
-    let send_all = run_case(&identity)?;
-    let one_bit = run_case(&first_bit)?;
+pub fn audit() -> Result<serde_json::Value, String> {
+    let identity: Case = serde_json::from_str(include_str!("../../../../../specifications/fixtures/eq-2-send-all.json"))
+        .map_err(|e| e.to_string())?;
+    let first_bit: Case = serde_json::from_str(include_str!("../../../../../specifications/fixtures/eq-2-first-bit.json"))
+        .map_err(|e| e.to_string())?;
+    let send_all = replay(&identity)?;
+    let one_bit = replay(&first_bit)?;
     let report = sweep(2, 1);
     if !(report.tables == 16 && report.all_collide) {
         return Err("两位相等性 16 表穷举与鸽笼原理矛盾".to_string());
@@ -109,7 +78,7 @@ fn audit() -> Result<String, String> {
         "one_bit": one_bit,
         "sweep": { "tables": report.tables, "all_collide": report.all_collide },
     });
-    Ok(serde_json::to_string_pretty(&json).unwrap())
+    Ok(json)
 }
 
 #[cfg(test)]
@@ -118,8 +87,9 @@ mod tests {
 
     #[test]
     fn send_all_fixture_is_checked_finite() {
-        let case: Case = serde_json::from_str(include_str!("../fixtures/eq-2-send-all.json")).unwrap();
-        let outcome = run_case(&case).unwrap();
+        let case: Case =
+            serde_json::from_str(include_str!("../../../../../specifications/fixtures/eq-2-send-all.json")).unwrap();
+        let outcome = replay(&case).unwrap();
         assert_eq!(outcome.scope, Scope::CheckedFinite);
         assert_eq!(outcome.worst_cost_bits, 2);
         assert!(outcome.first_failure.is_none());
@@ -127,8 +97,9 @@ mod tests {
 
     #[test]
     fn first_bit_fixture_yields_counterexample() {
-        let case: Case = serde_json::from_str(include_str!("../fixtures/eq-2-first-bit.json")).unwrap();
-        let outcome = run_case(&case).unwrap();
+        let case: Case =
+            serde_json::from_str(include_str!("../../../../../specifications/fixtures/eq-2-first-bit.json")).unwrap();
+        let outcome = replay(&case).unwrap();
         assert_eq!(outcome.scope, Scope::Counterexample);
         let failure = outcome.first_failure.unwrap();
         assert!(!failure.expected);

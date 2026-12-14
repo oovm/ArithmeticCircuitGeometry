@@ -3,6 +3,8 @@ import test from "node:test";
 
 import {
     adversarialPair,
+    audit,
+    replay,
     allEncodings,
     collisionTrace,
     digest,
@@ -66,4 +68,16 @@ test("digest matches the Rust acg-core implementation", () => {
 test("rejects unknown schema and ports", () => {
     assert.notEqual(validateCase({ ...sendAll, schema: "acg.case/v9" }), null);
     assert.notEqual(validateCase({ ...sendAll, ports: ["A", "C"] }), null);
+});
+
+test("binding replays the two fixtures with the correct cost and scope", () => {
+    const report = audit();
+    assert.deepEqual(report.send_all, replay(sendAll));
+    assert.deepEqual(report.one_bit, replay(firstBit));
+    assert.equal(report.send_all.scope, "checked-finite");
+    assert.equal(report.send_all.worst_cost_bits, 2);
+    assert.equal(report.one_bit.scope, "counterexample");
+    assert.equal(report.one_bit.worst_cost_bits, 1);
+    assert.deepEqual(report.sweep, { tables: 16, all_collide: true });
+    assert.throws(() => replay({ ...sendAll, schema: "unsupported" }));
 });

@@ -38,4 +38,4 @@ Alice 的一个比特，Bob 必须复述：共桌接线、分桌禁言、共享�
 
 - 命题引用一律走 [../blueprint/index.json](../blueprint/index.json) 的 ID；
   页面不得自行推断某个数学命题已获证明。
-- 每讲的实验数据来自 `acg-cli` 的 `acg.result/v1` 输出，前端按原文件读取。
+- 每讲的实验数据来自 TS `acg` 的 `acg.result/v1` 输出，前端按原文件读取。

@@ -171,3 +171,5 @@ export function loadOutcome(outcome: Outcome, encode: number[]): string | null {
     }
     return null;
 }
+
+export { audit, replay, type AuditReport } from "./native.js";

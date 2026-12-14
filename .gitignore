@@ -11,7 +11,6 @@ time-travel.*
 
 # Rust
 target/
-Cargo.lock
 
 # Lean
 .lake/
@@ -19,4 +18,5 @@ Cargo.lock
 # Node
 node_modules/
 dist/
+*.node
 

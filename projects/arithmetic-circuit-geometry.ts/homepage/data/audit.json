@@ -17,7 +17,7 @@
       "collision force_false=(1, 0)",
       "message=0"
     ],
-    "worst_cost_bits": 2
+    "worst_cost_bits": 1
   },
   "schema": "acg.result/v1",
   "send_all": {

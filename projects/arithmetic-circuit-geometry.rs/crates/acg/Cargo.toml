@@ -1,0 +1,10 @@
+[package]
+name = "acg"
+version = "0.1.0"
+edition = "2021"
+publish = false
+autobins = false
+
+[dependencies]
+acg-core.workspace = true
+acg-engine.workspace = true
