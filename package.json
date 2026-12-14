@@ -1,11 +1,15 @@
 {
     "private": true,
+    "workspaces": [
+        "projects/arithmetic-circuit-geometry.ts/*"
+    ],
     "scripts": {
         "doc": "cargo doc --no-deps --all-features",
         "test": "cargo test --workspace --release",
         "fmt": "cargo fmt --all",
         "lean": "lake build --directory projects/arithmetic-circuit-geometry.lean/acg",
         "lean:test": "lake build ACGTest --directory projects/arithmetic-circuit-geometry.lean/acg",
+        "ts:test": "npm run test --workspace acg-sdk",
         "p": "git push && git push --tags --prune",
         "reset": "git reset Head~ --soft",
         "u": "cargo upgrade --workspace"

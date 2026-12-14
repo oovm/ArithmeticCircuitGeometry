@@ -1,0 +1,30 @@
+name: TypeScript
+
+on:
+  push:
+    branches: [ master, dev ]
+    paths:
+      - 'projects/arithmetic-circuit-geometry.ts/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/ts.yml'
+  pull_request:
+    branches: [ master, dev ]
+    paths:
+      - 'projects/arithmetic-circuit-geometry.ts/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/ts.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        run: npm ci
+      - name: Typecheck, build and test
+        run: npm run ts:test
