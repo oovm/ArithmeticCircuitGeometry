@@ -1,0 +1,9 @@
+{
+  "schema": "acg.case/v1",
+  "id": "eq-2-send-all",
+  "claim": "protocol.eq.oneway",
+  "ports": ["A", "B"],
+  "task": {"kind": "eq.bits", "width": 2, "output": "B"},
+  "model": {"rounds": 1, "randomness": "none", "error": "exact", "cost": "worst-bits"},
+  "protocol": {"from": "A", "to": "B", "encode": "identity", "decode": "equals"}
+}

@@ -1,0 +1,10 @@
+[package]
+name = "acg-cli"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+acg-core.workspace = true
+acg-search.workspace = true
+serde_json.workspace = true
