@@ -17,10 +17,7 @@ pub fn truth_value(alice: usize, bob: usize) -> bool {
 /// 校验编码表：定义域大小与消息字母表范围。
 pub fn validate_encode(encode: &[usize], domain: usize, messages: usize) -> Result<(), String> {
     if encode.len() != domain {
-        return Err(format!(
-            "编码表长度 {} 与输入域 {domain} 不符",
-            encode.len()
-        ));
+        return Err(format!("编码表长度 {} 与输入域 {domain} 不符", encode.len()));
     }
     if let Some(bad) = encode.iter().position(|m| *m >= messages) {
         return Err(format!("输入 {bad} 的消息越界（字母表大小 {messages}）"));
@@ -51,20 +48,11 @@ pub struct AdversarialPair {
 
 pub fn adversarial_pair(encode: &[usize]) -> Option<AdversarialPair> {
     let (a1, a2) = first_collision(encode)?;
-    Some(AdversarialPair {
-        keep_true: (a1, a1),
-        force_false: (a2, a1),
-        message: encode[a1],
-    })
+    Some(AdversarialPair { keep_true: (a1, a1), force_false: (a2, a1), message: encode[a1] })
 }
 
 /// 精确重放：给定解码器 `decode(message, bob)`，返回协议判定值。
-pub fn replay(
-    encode: &[usize],
-    decode: &dyn Fn(usize, usize) -> bool,
-    alice: usize,
-    bob: usize,
-) -> bool {
+pub fn replay(encode: &[usize], decode: &dyn Fn(usize, usize) -> bool, alice: usize, bob: usize) -> bool {
     decode(encode[alice], bob)
 }
 

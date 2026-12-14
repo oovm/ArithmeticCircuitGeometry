@@ -101,9 +101,7 @@ impl Case {
         let domain = crate::equality::domain_size(self.task.width);
         match self.protocol.encode.as_str() {
             "identity" => (0..domain).collect(),
-            "first-bit" => (0..domain)
-                .map(|input| (input >> (self.task.width - 1)) & 1)
-                .collect(),
+            "first-bit" => (0..domain).map(|input| (input >> (self.task.width - 1)) & 1).collect(),
             _ => Vec::new(),
         }
     }
@@ -139,10 +137,7 @@ impl Outcome {
             schema: RESULT_SCHEMA.to_string(),
             id: case.id.clone(),
             input_digest: crate::digest(encode),
-            model: format!(
-                "{}|{}|{}|{}",
-                case.model.rounds, case.model.randomness, case.model.error, case.model.cost
-            ),
+            model: format!("{}|{}|{}|{}", case.model.rounds, case.model.randomness, case.model.error, case.model.cost),
             scope: Scope::Inconclusive,
             worst_cost_bits: 0,
             first_failure: None,

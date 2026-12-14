@@ -8,12 +8,7 @@ use acg_core::equality::{adversarial_pair, domain_size};
 /// 按字典序枚举全部编码表。`messages.pow(domain)` 增长极快，调用方负责限额。
 pub fn enumerate_encodings(domain: usize, messages: usize) -> EncodingIter {
     let total = messages.pow(domain as u32);
-    EncodingIter {
-        domain,
-        messages,
-        next: 0,
-        total,
-    }
+    EncodingIter { domain, messages, next: 0, total }
 }
 
 pub struct EncodingIter {
@@ -64,11 +59,7 @@ pub fn sweep(width: u32, bits: u32) -> SweepReport {
             first_table = Some(encode);
         }
     }
-    SweepReport {
-        tables,
-        all_collide,
-        first_table,
-    }
+    SweepReport { tables, all_collide, first_table }
 }
 
 #[cfg(test)]

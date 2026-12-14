@@ -4,11 +4,12 @@
 //! 高位在前；左端 `A` 先发，右端 `B` 输出。小规模枚举不能替代对任意规模的
 //! 证明——一般下界归 Lean，这里只生成可复核的有限证据。
 
+pub mod adder;
 pub mod case;
 pub mod equality;
 
 pub use case::{Case, Outcome};
-pub use equality::{adversarial_pair, first_collision, AdversarialPair};
+pub use equality::{AdversarialPair, adversarial_pair, first_collision};
 
 /// 实例内容摘要：对编码表做 FNV-1a，供结果回填与跨语言核对。
 pub fn digest(encode: &[usize]) -> String {

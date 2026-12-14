@@ -42,11 +42,7 @@ pub fn run_case(case: &Case) -> Result<Outcome, String> {
     case.validate()?;
     let encode = case.encoding_table();
     let domain = domain_size(case.task.width);
-    let messages = if case.protocol.encode == "identity" {
-        domain
-    } else {
-        2
-    };
+    let messages = if case.protocol.encode == "identity" { domain } else { 2 };
     acg_core::equality::validate_encode(&encode, domain, messages)?;
 
     let mut outcome = Outcome::new(case, &encode);
@@ -96,10 +92,8 @@ pub fn run_case(case: &Case) -> Result<Outcome, String> {
 
 /// 内置 M0 审计：正例（发全部输入）与反例（只发首位）+ 16 表穷举对照。
 fn audit() -> Result<String, String> {
-    let identity: Case = serde_json::from_str(include_str!("../fixtures/eq-2-send-all.json"))
-        .map_err(|e| e.to_string())?;
-    let first_bit: Case = serde_json::from_str(include_str!("../fixtures/eq-2-first-bit.json"))
-        .map_err(|e| e.to_string())?;
+    let identity: Case = serde_json::from_str(include_str!("../fixtures/eq-2-send-all.json")).map_err(|e| e.to_string())?;
+    let first_bit: Case = serde_json::from_str(include_str!("../fixtures/eq-2-first-bit.json")).map_err(|e| e.to_string())?;
     let send_all = run_case(&identity)?;
     let one_bit = run_case(&first_bit)?;
     let report = sweep(2, 1);
@@ -124,8 +118,7 @@ mod tests {
 
     #[test]
     fn send_all_fixture_is_checked_finite() {
-        let case: Case =
-            serde_json::from_str(include_str!("../fixtures/eq-2-send-all.json")).unwrap();
+        let case: Case = serde_json::from_str(include_str!("../fixtures/eq-2-send-all.json")).unwrap();
         let outcome = run_case(&case).unwrap();
         assert_eq!(outcome.scope, Scope::CheckedFinite);
         assert_eq!(outcome.worst_cost_bits, 2);
@@ -134,8 +127,7 @@ mod tests {
 
     #[test]
     fn first_bit_fixture_yields_counterexample() {
-        let case: Case =
-            serde_json::from_str(include_str!("../fixtures/eq-2-first-bit.json")).unwrap();
+        let case: Case = serde_json::from_str(include_str!("../fixtures/eq-2-first-bit.json")).unwrap();
         let outcome = run_case(&case).unwrap();
         assert_eq!(outcome.scope, Scope::Counterexample);
         let failure = outcome.first_failure.unwrap();
