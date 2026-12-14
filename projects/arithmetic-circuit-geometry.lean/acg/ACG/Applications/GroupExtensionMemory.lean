@@ -1,5 +1,7 @@
 import ACG.Protocol.PrefixRegister
+import Mathlib.Algebra.BigOperators.Group.List.Basic
 import Mathlib.GroupTheory.GroupExtension.Basic
+import Mathlib.GroupTheory.OrderOfElement
 
 namespace ACG.Applications
 
@@ -45,5 +47,36 @@ theorem extensionProtocol_correct (h₁ : s 1 = 1) :
       List.map_cons, List.map_nil]
     rw [inv_mul_cancel_right]
     exact congrArg (· * s g) ih
+
+/-- Every kernel correction is reached by a positive word with free product one.
+Finiteness is used to pass from subgroup generation to monoid generation. -/
+theorem extensionMemory_reachable [Finite E] (k : extensionMemory s) :
+    ∃ w : List G, w.prod = 1 ∧ (w.map s).prod = (k : E) := by
+  have hk : (k : E) ∈ (Subgroup.closure (Set.range s)).toSubmonoid := k.property.1
+  rw [Subgroup.closure_toSubmonoid_of_finite] at hk
+  obtain ⟨l, hl, hp⟩ := Submonoid.exists_list_of_mem_closure hk
+  refine ⟨l.map S.rightHom, ?_, ?_⟩
+  · rw [← S.rightHom.map_list_prod, hp]
+    exact k.property.2
+  · rw [List.map_map]
+    have he : l.map (s ∘ S.rightHom) = l := by
+      suffices l.map (s ∘ S.rightHom) = l.map id by simpa only [List.map_id] using this
+      apply List.map_congr_left
+      intro e he
+      obtain ⟨g, rfl⟩ := hl e he
+      exact congrArg s (s.rightInverse_rightHom g)
+    rw [he, hp]
+
+/-- The correction protocol's state count is a lower bound for every exact
+protocol with the same prescribed register and fixed section. -/
+theorem extensionMemory_card_le [Fintype (extensionMemory s)] [Finite E]
+    {M : Type} [Fintype M] (p : PrefixRegister G G E M)
+    (h : p.Correct List.prod (fun w => (w.map s).prod)) :
+    Fintype.card (extensionMemory s) ≤ Fintype.card M := by
+  classical
+  choose w hw hout using extensionMemory_reachable s
+  apply p.card_le_memory h 1 w hw
+  intro i j hij
+  exact Subtype.ext ((hout i).symm.trans (hij.trans (hout j)))
 
 end ACG.Applications
