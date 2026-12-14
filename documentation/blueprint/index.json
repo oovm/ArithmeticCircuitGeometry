@@ -68,16 +68,26 @@
     },
     {
       "id": "protocol.eq.oneway",
-      "status": "planned",
+      "status": "checked-lean",
       "statement": "确定性单向相等性：n 位精确协议的最坏定长消息至少 n 比特；直接发送输入达到此界。",
       "assumptions": ["单轮", "无随机", "精确", "定长消息", "左端先发"],
       "depends": ["algebra.basic"],
       "chapter": "3",
-      "lean": [],
+      "lean": [
+        "ACG.Applications.collision_fails",
+        "ACG.Applications.encode_injective",
+        "ACG.Applications.card_message_ge_card_input",
+        "ACG.Applications.bits_ge_width",
+        "ACG.Applications.sendAll_computes",
+        "ACG.Applications.eq_exact_cost"
+      ],
       "experiments": [
         { "schema": "acg.result/v1", "scope": "checked-finite", "note": "acg audit：16 张一比特编码表全部存在碰撞，恒等协议重放 16 对输入无误" }
       ],
-      "verified": null
+      "verified": {
+        "commit": "141cc5a",
+        "axioms": ["propext", "Classical.choice", "Quot.sound"]
+      }
     },
     {
       "id": "geometry.star.three",
