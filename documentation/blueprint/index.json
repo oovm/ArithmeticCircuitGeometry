@@ -134,7 +134,7 @@
       "chapter": "7",
       "lean": ["ACG.Variational.box_compact", "ACG.Variational.anchoredBox_compact", "ACG.Variational.exists_max_on_anchoredBox"],
       "verified": {
-        "commit": "pending",
+        "commit": "5f2278e",
         "axioms": ["propext", "Classical.choice", "Quot.sound"]
       }
     }
