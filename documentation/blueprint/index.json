@@ -126,6 +126,45 @@
       "verified": null
     },
     {
+      "id": "adder.carry",
+      "status": "checked-lean",
+      "statement": "全加器进位：F₂ 上 (a+c)(b+c)+c = ab+bc+ca；整数守恒 a+b+c = sum + 2·carry；(sum, carry) 读数只区分 1 的个数、非单射。",
+      "assumptions": ["三输入单级全加器", "丢弃位每位置只计一次"],
+      "depends": ["dynamics.chain"],
+      "chapter": "5",
+      "lean": ["ACG.Applications.carry_eq_bilinear", "ACG.Applications.bit_sum_conservation", "ACG.Applications.sumCarrier_not_injective"],
+      "verified": {
+        "commit": "b67da26",
+        "axioms": ["propext", "Classical.choice", "Quot.sound"]
+      }
+    },
+    {
+      "id": "mason.degree",
+      "status": "checked-lean",
+      "statement": "Mason–Stothers 右半边：非常数 A, B 时辅助多项式 W = A'B - AB' 满足 deg W ≤ deg A + deg B - 1；W(A, A+B) = W(A, B)。左半边（重数和 ≤ deg W）与 rad 不等式仍属 planned。",
+      "assumptions": ["域上多项式", "deg A ≥ 1", "deg B ≥ 1", "正特征下 W ≠ 0 须逐例检查"],
+      "depends": [],
+      "chapter": "5",
+      "lean": ["ACG.Applications.masonW", "ACG.Applications.masonW_natDegree_bound", "ACG.Applications.masonW_alt"],
+      "verified": {
+        "commit": "db4b371",
+        "axioms": ["propext", "Classical.choice", "Quot.sound"]
+      }
+    },
+    {
+      "id": "protocol.closure",
+      "status": "checked-lean",
+      "statement": "协议原语生成闭包：尺子对每条原语单调则对整个闭包单调；路由原语 C_pr ⊑ C_pq ∥ C_qr 给出谱三角不等式。条件分支、反馈、随机混合等规则须逐条补充。",
+      "assumptions": ["原语集 G", "闭包仅含自反、传递、并行上下文"],
+      "depends": ["algebra.basic"],
+      "chapter": "3,4",
+      "lean": ["ACG.Protocol.ruler_monotone_closure", "ACG.Protocol.routing_spectrum_le"],
+      "verified": {
+        "commit": "4ccaef7",
+        "axioms": ["propext", "Classical.choice", "Quot.sound"]
+      }
+    },
+    {
       "id": "variation.compact",
       "status": "checked-lean",
       "statement": "非空紧可行集上连续目标取到最大值；实例为原点锚定、统一半径约束的有限端口坐标盒。",

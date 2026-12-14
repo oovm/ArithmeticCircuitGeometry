@@ -18,9 +18,9 @@ Alice 的一个比特，Bob 必须复述：共桌接线、分桌禁言、共享�
 | 0 | 批处理与渐近分析 | `#lecture-0` | `batch.overhead` | 索引就绪 |
 | 1 | 白盒电路与熵 | `#lecture-1` | `algebra.collapse` | 索引就绪 |
 | 2 | 黑盒电路与熵谱 | `#lecture-2` | `spectrum.two-axis` | 索引就绪 |
-| 3 | 端口与协议 | `#lecture-3` | `protocol.eq.oneway` | 待写 |
-| 4 | 三角不等式与欧几里得空间 | `#lecture-4` | `geometry.star.three` | 待写 |
-| 5 | 全局守恒与局部耗散 | `#lecture-5` | `dynamics.chain` | 待写 |
+| 3 | 端口与协议 | `#lecture-3` | `protocol.eq.oneway`, `protocol.closure` | 索引就绪 |
+| 4 | 三角不等式与欧几里得空间 | `#lecture-4` | `geometry.star.three` | 索引就绪 |
+| 5 | 全局守恒与局部耗散 | `#lecture-5` | `dynamics.chain`, `adder.carry`, `mason.degree` | 索引就绪 |
 
 ## 下卷　动态鞅流与变分极值
 
