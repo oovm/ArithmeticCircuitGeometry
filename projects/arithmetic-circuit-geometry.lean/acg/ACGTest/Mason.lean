@@ -13,5 +13,9 @@ example :
     (A := (X ^ 2 + 1 : (ZMod 2)[X])) (B := X ^ 3) (by omega) (by omega)
   omega
 
--- 审计入口：Mason 次数上界的公理依赖。
+-- 审计入口：`mason.degree` 的公理依赖。
 #print axioms ACG.Applications.masonW_natDegree_bound
+
+#print axioms ACG.Applications.mason_multiplicity_bound
+
+#print axioms ACG.Applications.pow_sub_one_dvd_derivative
