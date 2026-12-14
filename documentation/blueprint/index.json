@@ -91,13 +91,16 @@
     },
     {
       "id": "geometry.star.three",
-      "status": "planned",
+      "status": "checked-lean",
       "statement": "任意伪度量与三终端 a,b,c、中转 o：(d(a,b)+d(b,c)+d(c,a))/2 ≤ d(a,o)+d(b,o)+d(c,o)。",
       "assumptions": ["伪度量公理"],
       "depends": ["algebra.basic"],
       "chapter": "4",
-      "lean": [],
-      "verified": null
+      "lean": ["ACG.Geometry.star_three", "ACG.Geometry.star_three_of_le"],
+      "verified": {
+        "commit": "5ea9855",
+        "axioms": ["propext", "Classical.choice", "Quot.sound"]
+      }
     },
     {
       "id": "dynamics.chain",
