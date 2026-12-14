@@ -1,5 +1,6 @@
 import Mathlib
 import ACG.Algebra.PreorderedMonoid
+import ACG.Algebra.ParallelClosure
 
 namespace ACG
 
@@ -88,6 +89,13 @@ instance : ResourceTheory TwoAxis where
     cases c with | mk c1 c2 =>
     obtain ⟨h1, h2⟩ := h
     exact ⟨Nat.add_le_add_left h1 c1, Nat.add_le_add_left h2 c2⟩
+
+instance : CommResourceTheory TwoAxis where
+  mul_comm := fun x y => by
+    cases x with | mk x1 x2 =>
+    cases y with | mk y1 y2 =>
+    show TwoAxis.mul ⟨x1, x2⟩ ⟨y1, y2⟩ = TwoAxis.mul ⟨y1, y2⟩ ⟨x1, x2⟩
+    simp [TwoAxis.mul, add_comm]
 
 @[simp] lemma mul_left (x y : TwoAxis) : (x * y).left = x.left + y.left := rfl
 @[simp] lemma mul_right (x y : TwoAxis) : (x * y).right = x.right + y.right := rfl
@@ -247,6 +255,9 @@ instance : Preorder Collapsed where
 instance : ResourceTheory Collapsed where
   U := ⟨⟩
   mul_le_mul_left' _ _ _ _ := trivial
+
+instance : CommResourceTheory Collapsed where
+  mul_comm _ _ := rfl
 
 theorem U_sq_le : (U : Collapsed) * U ≤ U := ⟨⟩
 
