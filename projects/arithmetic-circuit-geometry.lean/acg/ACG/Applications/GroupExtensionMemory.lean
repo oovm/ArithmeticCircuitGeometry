@@ -2,6 +2,7 @@ import ACG.Protocol.PrefixRegister
 import Mathlib.Algebra.BigOperators.Group.List.Basic
 import Mathlib.GroupTheory.GroupExtension.Basic
 import Mathlib.GroupTheory.OrderOfElement
+import Mathlib.SetTheory.Cardinal.Finite
 
 namespace ACG.Applications
 
@@ -78,5 +79,65 @@ theorem extensionMemory_card_le [Fintype (extensionMemory s)] [Finite E]
   apply p.card_le_memory h 1 w hw
   intro i j hij
   exact Subtype.ext ((hout i).symm.trans (hij.trans (hout j)))
+
+private theorem closure_section_map :
+    (Subgroup.closure (Set.range s)).map S.rightHom = ⊤ := by
+  apply top_unique
+  intro g _
+  exact Subgroup.mem_map.mpr ⟨s g, lift_mem s g, s.rightInverse_rightHom g⟩
+
+private theorem exists_normalized_section_in (H : Subgroup E)
+    (hH : H.map S.rightHom = ⊤) :
+    ∃ t : S.Section, t 1 = 1 ∧ ∀ g, t g ∈ H := by
+  classical
+  have hsurj (g : G) : ∃ e ∈ H, S.rightHom e = g :=
+    Subgroup.mem_map.mp (hH ▸ Subgroup.mem_top g)
+  choose e he hproj using hsurj
+  refine ⟨⟨fun g => if g = 1 then 1 else e g, ?_⟩, ?_, ?_⟩
+  · intro g
+    by_cases hg : g = 1 <;> simp [hg, hproj]
+  · change (if (1 : G) = 1 then 1 else e 1) = 1
+    simp
+  · intro g
+    change (if g = 1 then 1 else e g) ∈ H
+    by_cases hg : g = 1 <;> simp [hg, he]
+
+private theorem extensionSubgroupCosts_nonempty (S : GroupExtension N E G) :
+    ∃ n, ∃ H : Subgroup E, H.map S.rightHom = ⊤ ∧ Nat.card (H ⊓ S.rightHom.ker : Subgroup E) = n :=
+  ⟨_, ⊤, Subgroup.map_top_of_surjective _ S.rightHom_surjective, rfl⟩
+
+/-- The minimum kernel intersection size among subgroups surjecting to the quotient. -/
+noncomputable def minimumExtensionMemory [Finite E] (S : GroupExtension N E G) : ℕ := by
+  classical
+  exact Nat.find (extensionSubgroupCosts_nonempty S)
+
+/-- Every section's generated subgroup provides a candidate for the minimum. -/
+theorem minimumExtensionMemory_le_section [Finite E] :
+    minimumExtensionMemory S ≤ Nat.card (extensionMemory s) := by
+  classical
+  exact Nat.find_min' (extensionSubgroupCosts_nonempty S)
+    ⟨Subgroup.closure (Set.range s), closure_section_map s, rfl⟩
+
+/-- A section chosen in a minimizing subgroup attains the minimum, even if it
+generates a proper subgroup of the chosen one. -/
+theorem exists_section_minimumExtensionMemory [Finite E] :
+    ∃ t : S.Section, t 1 = 1 ∧ Nat.card (extensionMemory t) = minimumExtensionMemory S := by
+  classical
+  obtain ⟨H, hH, hcard⟩ := Nat.find_spec (extensionSubgroupCosts_nonempty S)
+  obtain ⟨t, ht, hmem⟩ := exists_normalized_section_in H hH
+  have hle : extensionMemory t ≤ H ⊓ S.rightHom.ker :=
+    inf_le_inf ((Subgroup.closure_le H).mpr (Set.range_subset_iff.mpr hmem)) le_rfl
+  have hc := Nat.card_le_card_of_injective (Subgroup.inclusion hle)
+    (Subgroup.inclusion_injective hle)
+  exact ⟨t, ht, le_antisymm (hc.trans_eq hcard) (minimumExtensionMemory_le_section t)⟩
+
+/-- The minimum subgroup cost bounds every exact finite protocol, even when it
+can choose its section. The minimizing section above attains it by correction. -/
+theorem minimumExtensionMemory_le_protocol [Finite E] {M : Type} [Fintype M]
+    (p : PrefixRegister G G E M) (h : p.Correct List.prod (fun w => (w.map s).prod)) :
+    minimumExtensionMemory S ≤ Fintype.card M := by
+  let := Fintype.ofFinite (extensionMemory s)
+  exact (minimumExtensionMemory_le_section s).trans
+    (Nat.card_eq_fintype_card.trans_le (extensionMemory_card_le s p h))
 
 end ACG.Applications
