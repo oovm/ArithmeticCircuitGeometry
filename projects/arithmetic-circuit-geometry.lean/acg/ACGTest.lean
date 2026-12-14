@@ -1,2 +1,3 @@
 import ACGTest.M0
 import ACGTest.Equality
+import ACGTest.Geometry
