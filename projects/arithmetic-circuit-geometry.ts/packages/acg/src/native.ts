@@ -4,6 +4,7 @@ import type { Case, Outcome } from "./index.js";
 interface Binding {
     replay(request: string): string;
     audit(): string;
+    figure(request: string): string;
 }
 
 export interface AuditReport {
@@ -31,4 +32,25 @@ export function replay(input: Case): Outcome {
 
 export function audit(): AuditReport {
     return JSON.parse(binding().audit()) as AuditReport;
+}
+
+export interface FigureSummary {
+    schema: "acg.figure/v1";
+    id: string;
+    claim: string;
+    sources: Outcome[];
+    cost_unit: "bits";
+    bob: number;
+    drawn_rows: number;
+    truncated: boolean;
+    alt: string;
+}
+
+export interface FigureReport {
+    svg: string;
+    summary: FigureSummary;
+}
+
+export function figure(id: string, cases: readonly Case[]): FigureReport {
+    return JSON.parse(binding().figure(JSON.stringify({ id, cases }))) as FigureReport;
 }

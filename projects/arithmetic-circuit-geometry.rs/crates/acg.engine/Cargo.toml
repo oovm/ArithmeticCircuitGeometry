@@ -5,7 +5,11 @@ edition = "2021"
 publish = false
 autobins = false
 
+[features]
+figures = ["dep:acg-presentation"]
+
 [dependencies]
+acg-presentation = { workspace = true, optional = true }
 acg-core.workspace = true
 acg-search.workspace = true
 serde_json.workspace = true

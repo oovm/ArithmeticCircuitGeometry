@@ -1,0 +1,9 @@
+[package]
+name = "acg-presentation"
+version = "0.1.0"
+edition = "2021"
+publish = false
+autobins = false
+
+[dependencies]
+plotter-scene.workspace = true

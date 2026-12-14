@@ -9,6 +9,7 @@ autobins = false
 crate-type = ["cdylib"]
 
 [dependencies]
-acg.workspace = true
+acg = { workspace = true, features = ["figures"] }
+serde.workspace = true
 serde_json.workspace = true
 wae.workspace = true

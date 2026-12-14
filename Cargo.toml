@@ -5,11 +5,14 @@ members = [
     "projects/arithmetic-circuit-geometry.rs/acg-search",
     "projects/arithmetic-circuit-geometry.rs/crates/acg",
     "projects/arithmetic-circuit-geometry.rs/crates/acg.engine",
+    "projects/arithmetic-circuit-geometry.rs/crates/acg.presentation",
     "projects/arithmetic-circuit-geometry.rs/exports/acg.napi",
 ]
 default-members = ["projects/arithmetic-circuit-geometry.rs/crates/acg", "projects/arithmetic-circuit-geometry.rs/exports/acg.napi"]
 
 [workspace.dependencies]
+plotter-scene = { git = "https://github.com/oovm/boost.rs.git", rev = "1c802108d58b943f1fd40e21ac8a6e3cfe73418d" }
+acg-presentation = { path = "projects/arithmetic-circuit-geometry.rs/crates/acg.presentation" }
 acg = { path = "projects/arithmetic-circuit-geometry.rs/crates/acg" }
 acg-engine = { path = "projects/arithmetic-circuit-geometry.rs/crates/acg.engine" }
 wae = { git = "https://github.com/doki-land/wae-framework.git", rev = "f92f818fde7174154d77a87b55a5e44b367034c9", default-features = false }

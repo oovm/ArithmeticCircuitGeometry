@@ -13,6 +13,7 @@
         "ts:test": "npm run test --workspace acg-sdk",
         "p": "git push && git push --tags --prune",
         "reset": "git reset Head~ --soft",
-        "u": "cargo upgrade --workspace"
+        "u": "cargo upgrade --workspace",
+        "acg": "node projects/arithmetic-circuit-geometry.ts/packages/acg/dist/cli.js"
     }
 }

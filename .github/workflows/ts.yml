@@ -7,6 +7,8 @@ on:
       - 'projects/arithmetic-circuit-geometry.ts/**'
       - 'projects/arithmetic-circuit-geometry.rs/**'
       - 'specifications/fixtures/**'
+      - 'documentation/chapters/**'
+      - 'documentation/figures/**'
       - 'Cargo.toml'
       - 'Cargo.lock'
       - 'package.json'
@@ -18,6 +20,8 @@ on:
       - 'projects/arithmetic-circuit-geometry.ts/**'
       - 'projects/arithmetic-circuit-geometry.rs/**'
       - 'specifications/fixtures/**'
+      - 'documentation/chapters/**'
+      - 'documentation/figures/**'
       - 'Cargo.toml'
       - 'Cargo.lock'
       - 'package.json'
@@ -40,3 +44,5 @@ jobs:
         run: npm ci
       - name: Typecheck, build and test
         run: npm run ts:test
+      - name: Rebuild textbook figures in memory and check tracked artifacts
+        run: npm run acg -- figures check

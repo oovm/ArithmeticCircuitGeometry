@@ -1,0 +1,46 @@
+{
+  "alt": "固定 Bob 为 00。完整发送区分四种输入；仅发首位时，00 与 01 同发 0，却要求相反的答案。",
+  "bob": 0,
+  "claim": "protocol.eq.oneway",
+  "cost_unit": "bits",
+  "drawn_rows": 8,
+  "id": "eq2-collision",
+  "schema": "acg.figure/v1",
+  "sources": [
+    {
+      "first_failure": null,
+      "id": "eq-2-send-all",
+      "input_digest": "64dbcbc3ab5bf1a5",
+      "model": "1|none|exact|worst-bits",
+      "schema": "acg.result/v1",
+      "scope": "checked-finite",
+      "trace": [
+        "replayed 16 input pairs",
+        "worst fixed-length cost = 2 bits"
+      ],
+      "worst_cost_bits": 2
+    },
+    {
+      "first_failure": {
+        "alice": 1,
+        "bob": 0,
+        "expected": false,
+        "message": 0,
+        "note": "输入 0 与 1 发出同一消息；取 Bob 输入 0 时两运行要求相反答案"
+      },
+      "id": "eq-2-first-bit",
+      "input_digest": "dc7ec1b945652785",
+      "model": "1|none|exact|worst-bits",
+      "schema": "acg.result/v1",
+      "scope": "counterexample",
+      "trace": [
+        "collision keep_true=(0, 0)",
+        "collision force_false=(1, 0)",
+        "message=0"
+      ],
+      "worst_cost_bits": 1
+    }
+  ],
+  "truncated": false,
+  "svg_sha256": "2329fe12fd7407b62551fb3251ca898638912e9d5335d2d293c9bcc5b818bba9"
+}

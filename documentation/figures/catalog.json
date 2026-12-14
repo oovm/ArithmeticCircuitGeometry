@@ -1,0 +1,10 @@
+[
+    {
+        "id": "eq2-collision",
+        "cases": [
+            "eq-2-send-all",
+            "eq-2-first-bit"
+        ],
+        "chapter": "03-ports-and-protocols"
+    }
+]

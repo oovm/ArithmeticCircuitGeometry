@@ -35,8 +35,10 @@ ArithmeticCircuitGeometry/
 npm ci
 npm run build:native --workspace acg-sdk
 npm run build --workspace acg-sdk
-npm exec -- acg replay specifications/fixtures/eq-2-send-all.json
-npm exec -- acg audit
+npm run acg -- replay specifications/fixtures/eq-2-send-all.json
+npm run acg -- audit
+npm run acg -- figure eq2-collision --out target/preview
+npm run acg -- figures check
 ```
 
 `npm run gen --workspace acg-homepage` refreshes the offline audit from the

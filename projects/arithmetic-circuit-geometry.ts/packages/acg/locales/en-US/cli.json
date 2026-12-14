@@ -2,6 +2,9 @@
     "cli": {
         "intro": "Replay finite circuit experiments and audit their evidence.",
         "replay": "Replay a case from a JSON file",
-        "audit": "Run the built-in equality checks"
+        "audit": "Run the built-in equality checks",
+        "figure": "Render one catalogued figure",
+        "figures": "Build or check all catalogued figures",
+        "out": "Output directory"
     }
 }

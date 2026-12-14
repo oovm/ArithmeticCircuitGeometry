@@ -4,6 +4,9 @@ use acg_core::case::{Case, Failure, Outcome, Scope};
 use acg_core::equality::{adversarial_pair, domain_size, truth_value};
 use acg_search::sweep;
 
+#[cfg(feature = "figures")]
+pub mod figure;
+
 /// 执行一个已校验实例：精确重放或反例搜索。
 pub fn replay(case: &Case) -> Result<Outcome, String> {
     case.validate()?;

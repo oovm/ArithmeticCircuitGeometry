@@ -18,4 +18,17 @@ fn audit(ctx: CallContext) -> wae::Result<JsValue> {
     ctx.env().string(&result.to_string())
 }
 
-register_module![replay, audit];
+#[function]
+fn figure(ctx: CallContext) -> wae::Result<JsValue> {
+    let raw = ctx.args().first().ok_or_else(|| Error::new("missing figure request JSON"))?.as_string()?;
+    #[derive(serde::Deserialize)]
+    struct Request {
+        id: String,
+        cases: Vec<Case>,
+    }
+    let request: Request = serde_json::from_str(&raw).map_err(|e| Error::new(e.to_string()))?;
+    let result = acg::figure::render(&request.id, &request.cases).map_err(Error::new)?;
+    ctx.env().string(&result.to_string())
+}
+
+register_module![replay, audit, figure];

@@ -5,6 +5,9 @@ edition = "2021"
 publish = false
 autobins = false
 
+[features]
+figures = ["acg-engine/figures"]
+
 [dependencies]
 acg-core.workspace = true
 acg-engine.workspace = true

@@ -23,6 +23,7 @@ name = "acg-engine"
 version = "0.1.0"
 dependencies = [
  "acg-core",
+ "acg-presentation",
  "acg-search",
  "serde_json",
 ]
@@ -32,8 +33,16 @@ name = "acg-napi"
 version = "0.1.0"
 dependencies = [
  "acg",
+ "serde",
  "serde_json",
  "wae",
+]
+
+[[package]]
+name = "acg-presentation"
+version = "0.1.0"
+dependencies = [
+ "plotter-scene",
 ]
 
 [[package]]
@@ -41,6 +50,67 @@ name = "acg-search"
 version = "0.1.0"
 dependencies = [
  "acg-core",
+]
+
+[[package]]
+name = "boost-collection"
+version = "0.1.0"
+source = "git+https://github.com/oovm/boost.rs.git?rev=1c802108d58b943f1fd40e21ac8a6e3cfe73418d#1c802108d58b943f1fd40e21ac8a6e3cfe73418d"
+dependencies = [
+ "boost-collection-macro",
+]
+
+[[package]]
+name = "boost-collection-macro"
+version = "0.1.0"
+source = "git+https://github.com/oovm/boost.rs.git?rev=1c802108d58b943f1fd40e21ac8a6e3cfe73418d#1c802108d58b943f1fd40e21ac8a6e3cfe73418d"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 3.0.10",
+]
+
+[[package]]
+name = "boost-console"
+version = "0.1.0"
+source = "git+https://github.com/oovm/boost.rs.git?rev=1c802108d58b943f1fd40e21ac8a6e3cfe73418d#1c802108d58b943f1fd40e21ac8a6e3cfe73418d"
+
+[[package]]
+name = "boost-harness"
+version = "0.1.0"
+source = "git+https://github.com/oovm/boost.rs.git?rev=1c802108d58b943f1fd40e21ac8a6e3cfe73418d#1c802108d58b943f1fd40e21ac8a6e3cfe73418d"
+dependencies = [
+ "boost-console",
+ "boost-harness-macro",
+ "boost-math",
+ "boost-source",
+ "serde",
+]
+
+[[package]]
+name = "boost-harness-macro"
+version = "0.1.0"
+source = "git+https://github.com/oovm/boost.rs.git?rev=1c802108d58b943f1fd40e21ac8a6e3cfe73418d#1c802108d58b943f1fd40e21ac8a6e3cfe73418d"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 3.0.10",
+]
+
+[[package]]
+name = "boost-math"
+version = "0.1.0"
+source = "git+https://github.com/oovm/boost.rs.git?rev=1c802108d58b943f1fd40e21ac8a6e3cfe73418d#1c802108d58b943f1fd40e21ac8a6e3cfe73418d"
+dependencies = [
+ "boost-collection",
+]
+
+[[package]]
+name = "boost-source"
+version = "0.1.0"
+source = "git+https://github.com/oovm/boost.rs.git?rev=1c802108d58b943f1fd40e21ac8a6e3cfe73418d#1c802108d58b943f1fd40e21ac8a6e3cfe73418d"
+dependencies = [
+ "serde",
 ]
 
 [[package]]
@@ -70,6 +140,25 @@ name = "memchr"
 version = "2.8.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
+
+[[package]]
+name = "plotter-scene"
+version = "0.1.0"
+source = "git+https://github.com/oovm/boost.rs.git?rev=1c802108d58b943f1fd40e21ac8a6e3cfe73418d#1c802108d58b943f1fd40e21ac8a6e3cfe73418d"
+dependencies = [
+ "plotter-types",
+]
+
+[[package]]
+name = "plotter-types"
+version = "0.1.0"
+source = "git+https://github.com/oovm/boost.rs.git?rev=1c802108d58b943f1fd40e21ac8a6e3cfe73418d#1c802108d58b943f1fd40e21ac8a6e3cfe73418d"
+dependencies = [
+ "boost-harness",
+ "boost-math",
+ "serde",
+ "serde_json",
+]
 
 [[package]]
 name = "proc-macro2"
