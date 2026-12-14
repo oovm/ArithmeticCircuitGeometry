@@ -140,4 +140,39 @@ theorem minimumExtensionMemory_le_protocol [Finite E] {M : Type} [Fintype M]
   exact (minimumExtensionMemory_le_section s).trans
     (Nat.card_eq_fintype_card.trans_le (extensionMemory_card_le s p h))
 
+/-- A splitting generates a subgroup whose projection has trivial kernel. -/
+theorem extensionMemory_card_splitting (t : S.Splitting) :
+    Nat.card (extensionMemory t.toSection) = 1 := by
+  have hclosure : Subgroup.closure (Set.range t.toSection) ≤ t.toMonoidHom.range :=
+    (Subgroup.closure_le _).mpr (by
+      rintro _ ⟨g, rfl⟩
+      exact ⟨g, rfl⟩)
+  apply Nat.card_eq_one_iff_exists.mpr
+  refine ⟨1, fun k => Subtype.ext ?_⟩
+  obtain ⟨g, hg⟩ := hclosure k.property.1
+  have hk : S.rightHom (k : E) = 1 := k.property.2
+  have hproj : S.rightHom (t.toMonoidHom g) = g := t.toSection.rightInverse_rightHom g
+  have hg₁ : g = 1 := hproj.symm.trans ((congrArg S.rightHom hg).trans hk)
+  change (k : E) = (1 : E)
+  rw [← hg, hg₁, map_one]
+
+/-- One state (zero extra bits) is attainable exactly when the extension splits. -/
+theorem minimumExtensionMemory_eq_one_iff [Finite E] :
+    minimumExtensionMemory S = 1 ↔ Nonempty S.Splitting := by
+  obtain ⟨t, ht, hc⟩ := exists_section_minimumExtensionMemory (S := S)
+  constructor
+  · intro h
+    have hsingle := (Nat.card_eq_one_iff_unique.mp (hc.trans h)).1
+    refine ⟨{ toSection := t, map_one' := ht, map_mul' := ?_ }⟩
+    intro g g'
+    have hk := hsingle.allEq ((extensionProtocol t).step g 1 g') 1
+    have he := congrArg (fun k : extensionMemory t => (k : E)) hk
+    change (1 : E) * t g * t g' * (t (g * g'))⁻¹ = 1 at he
+    rw [one_mul] at he
+    exact (mul_inv_eq_one.mp he).symm
+  · rintro ⟨u⟩
+    have hpos : 0 < minimumExtensionMemory S := hc ▸ Nat.card_pos
+    exact le_antisymm ((minimumExtensionMemory_le_section u.toSection).trans_eq
+      (extensionMemory_card_splitting u)) hpos
+
 end ACG.Applications
