@@ -6,3 +6,4 @@ import ACGTest.Variational
 import ACGTest.Parallel
 import ACGTest.Mason
 import ACGTest.Reduction
+import ACGTest.GroupExtensionMemory
