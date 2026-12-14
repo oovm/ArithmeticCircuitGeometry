@@ -23,6 +23,7 @@ jobs:
       - name: Install Lean and build
         uses: leanprover/lean-action@v1
         with:
+          working-directory: projects/arithmetic-circuit-geometry.lean/acg
           use-mathlib-cache: true
           build-args: ACGTest
       - name: Axiom audit
