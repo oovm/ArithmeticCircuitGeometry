@@ -2,6 +2,7 @@ import ACG.Applications.GroupExtensionMemory
 import Mathlib.Algebra.Group.TypeTags.Hom
 import Mathlib.Data.ZMod.Basic
 import Mathlib.GroupTheory.Index
+import Mathlib.GroupTheory.SpecificGroups.Cyclic
 
 namespace ACGTest.GroupExtensionMemory
 
@@ -10,11 +11,9 @@ open ACG.Applications
 private abbrev C₂ := Multiplicative (ZMod 2)
 private abbrev C₄ := Multiplicative (ZMod 4)
 
-private instance : Finite (C₂ ⋊[(1 : C₂ →* MulAut C₂)] C₂) :=
-  Finite.of_injective (fun x => (x.left, x.right)) (by
-    rintro ⟨a, b⟩ ⟨c, d⟩ h
-    cases h
-    rfl)
+private instance {N G : Type} [Group N] [Group G] [Finite N] [Finite G]
+    (φ : G →* MulAut N) : Finite (N ⋊[φ] G) :=
+  Finite.of_injective SemidirectProduct.equivProd SemidirectProduct.equivProd.injective
 
 /-- The trivial action gives the direct product and its projection. -/
 theorem directProduct_cost :
@@ -108,14 +107,10 @@ private theorem closure_section_primePower (hp : p.Prime) (ha : 0 < a)
       mul_assoc, Units.inv_mul, mul_one]
   exact hy ▸ (Subgroup.closure (Set.range s)).pow_mem hx n
 
-/-- A positive prime-power quotient forces all kernel elements to be stored. -/
-theorem primePower_cost (hp : p.Prime) (ha : 0 < a) :
-    letI : NeZero (p ^ (a + b)) := ⟨pow_ne_zero _ hp.ne_zero⟩
-    minimumExtensionMemory (primePowerExtension p a b) = p ^ b := by
+private theorem primePower_ker_card (hp : p.Prime) :
+    Nat.card (primePowerReduce p a b).ker = p ^ b := by
   let : NeZero (p ^ (a + b)) := ⟨pow_ne_zero _ hp.ne_zero⟩
   let : NeZero (p ^ a) := ⟨pow_ne_zero _ hp.ne_zero⟩
-  obtain ⟨s, _, hs⟩ := exists_section_minimumExtensionMemory (S := primePowerExtension p a b)
-  rw [← hs, extensionMemory, closure_section_primePower hp ha s, top_inf_eq]
   have h := Subgroup.card_ker_mul_card_of_surjective (primePowerExtension p a b).rightHom_surjective
   change Nat.card (primePowerReduce p a b).ker * Nat.card (ZMod (p ^ a)) =
     Nat.card (ZMod (p ^ (a + b))) at h
@@ -124,6 +119,34 @@ theorem primePower_cost (hp : p.Prime) (ha : 0 < a) :
   rw [hcard, hcard] at h
   exact mul_right_cancel₀ (pow_ne_zero a hp.ne_zero)
     (h.trans ((pow_add p a b).trans (mul_comm _ _)))
+
+/-- A positive prime-power quotient forces all kernel elements to be stored. -/
+theorem primePower_cost (hp : p.Prime) (ha : 0 < a) :
+    letI : NeZero (p ^ (a + b)) := ⟨pow_ne_zero _ hp.ne_zero⟩
+    minimumExtensionMemory (primePowerExtension p a b) = p ^ b := by
+  let : NeZero (p ^ (a + b)) := ⟨pow_ne_zero _ hp.ne_zero⟩
+  obtain ⟨s, _, hs⟩ := exists_section_minimumExtensionMemory (S := primePowerExtension p a b)
+  rw [← hs, extensionMemory, closure_section_primePower hp ha s, top_inf_eq]
+  exact primePower_ker_card hp
+
+/-- The cyclic reduction has the very same cyclic kernel as the product projection. -/
+noncomputable def primePowerKernelEquiv (hp : p.Prime) :
+    Cyclic (p ^ b) ≃* (primePowerReduce p a b).ker := by
+  have ambient : IsCyclic (Cyclic (p ^ (a + b))) :=
+    isAddCyclic_additive_iff.mp (by change IsAddCyclic (ZMod (p ^ (a + b))); infer_instance)
+  letI := ambient
+  rw [← primePower_ker_card (a := a) (b := b) hp]
+  exact zmodCyclicMulEquiv inferInstance
+
+/-- The split projection with the same kernel and quotient always costs one state. -/
+theorem primePower_directProduct_cost (hp : p.Prime) :
+    letI : NeZero (p ^ a) := ⟨pow_ne_zero _ hp.ne_zero⟩
+    letI : NeZero (p ^ b) := ⟨pow_ne_zero _ hp.ne_zero⟩
+    minimumExtensionMemory
+      (SemidirectProduct.toGroupExtension (1 : Cyclic (p ^ a) →* MulAut (Cyclic (p ^ b)))) = 1 := by
+  let : NeZero (p ^ a) := ⟨pow_ne_zero _ hp.ne_zero⟩
+  let : NeZero (p ^ b) := ⟨pow_ne_zero _ hp.ne_zero⟩
+  exact minimumExtensionMemory_eq_one_iff.mpr ⟨SemidirectProduct.inr_splitting _⟩
 
 end PrimePower
 
