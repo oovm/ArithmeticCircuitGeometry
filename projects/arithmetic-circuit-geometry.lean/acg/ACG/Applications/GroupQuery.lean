@@ -37,4 +37,30 @@ theorem exact_cost (B : Set X) :
       (fixingSubgroup G B).index :=
   (QueryProtocol.sendRow_card_used _).trans (card_answers B)
 
+/-- An added question costs no extra messages exactly when every symmetry
+that fixes the old questions also fixes the new point. -/
+theorem free_question_iff [Finite G] (B : Set X) (x : X) :
+    Nat.card (Set.range (answers (G := G) (insert x B))) =
+      Nat.card (Set.range (answers (G := G) B)) ↔
+    ∀ g ∈ fixingSubgroup G B, g • x = x := by
+  rw [card_answers, card_answers]
+  have hle : fixingSubgroup G (insert x B) ≤ fixingSubgroup G B :=
+    fixingSubgroup_antitone G X (Set.subset_insert x B)
+  constructor
+  · intro he g hg
+    have hEq : fixingSubgroup G (insert x B) = fixingSubgroup G B := by
+      by_contra hne
+      exact (ne_of_gt (Subgroup.index_strictAnti (lt_of_le_of_ne hle hne))) he
+    have hm : g ∈ fixingSubgroup G (insert x B) := hEq.symm ▸ hg
+    exact (mem_fixingSubgroup_iff G).mp hm x (Set.mem_insert x B)
+  · intro h
+    have hge : fixingSubgroup G B ≤ fixingSubgroup G (insert x B) := by
+      intro g hg
+      apply (mem_fixingSubgroup_iff G).mpr
+      intro y hy
+      rcases Set.mem_insert_iff.mp hy with rfl | hy
+      · exact h g hg
+      · exact (mem_fixingSubgroup_iff G).mp hg y hy
+    rw [le_antisymm hle hge]
+
 end ACG.Applications.GroupQuery
