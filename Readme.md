@@ -1,13 +1,35 @@
-Rust Template Project
-=====================
+ArithmeticCircuitGeometry
+=========================
 
-Rust template project for monorepo
+Arithmetic Circuit Geometry (ACG) studies resource conversion under ports and
+protocols: given ports and a protocol, which resources can be converted into
+which, and at what cost. Entropy spectra, metric geometry, conservation laws,
+entropy supermartingales and variational extrema provide the bounds and
+witnesses.
 
-## Change the initial commit
+## Layout
 
-```shell
-git commit --amend --message "🎂 Project initialized!" --date "2012-12-12"
+```text
+ArithmeticCircuitGeometry/
+├── Readme.md
+├── Cargo.toml
+├── package.json
+├── documentation/
+│   ├── README.md
+│   ├── chapters/                 # ACGN textbook
+│   ├── blueprint/                # theorems and formalization mapping
+│   └── references.bib
+└── projects/
+    ├── arithmetic-circuit-geometry.lean/   # definitions and proofs
+    ├── arithmetic-circuit-geometry.rs/     # execution, search, certificates
+    └── arithmetic-circuit-geometry.ts/     # SDK, textbook, interactive labs
 ```
+
+- **Lean** carries the mathematical objects, general theorems and strict proofs.
+- **Rust** carries finite protocol execution, resource-conversion enumeration,
+  counterexample search and certificate checking.
+- **TypeScript** carries the SDK, the online textbook and interactive
+  experiments, reusing Rust through WASM or offline results.
 
 ## Emoji Comment
 
