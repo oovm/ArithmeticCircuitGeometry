@@ -1,0 +1,40 @@
+{
+  "one_bit": {
+    "first_failure": {
+      "alice": 1,
+      "bob": 0,
+      "expected": false,
+      "message": 0,
+      "note": "输入 0 与 1 发出同一消息；取 Bob 输入 0 时两运行要求相反答案"
+    },
+    "id": "eq-2-first-bit",
+    "input_digest": "dc7ec1b945652785",
+    "model": "1|none|exact|worst-bits",
+    "schema": "acg.result/v1",
+    "scope": "counterexample",
+    "trace": [
+      "collision keep_true=(0, 0)",
+      "collision force_false=(1, 0)",
+      "message=0"
+    ],
+    "worst_cost_bits": 2
+  },
+  "schema": "acg.result/v1",
+  "send_all": {
+    "first_failure": null,
+    "id": "eq-2-send-all",
+    "input_digest": "64dbcbc3ab5bf1a5",
+    "model": "1|none|exact|worst-bits",
+    "schema": "acg.result/v1",
+    "scope": "checked-finite",
+    "trace": [
+      "replayed 16 input pairs",
+      "worst fixed-length cost = 2 bits"
+    ],
+    "worst_cost_bits": 2
+  },
+  "sweep": {
+    "all_collide": true,
+    "tables": 16
+  }
+}

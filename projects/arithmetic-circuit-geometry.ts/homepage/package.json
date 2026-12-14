@@ -1,0 +1,10 @@
+{
+    "name": "acg-homepage",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "gen": "node scripts/gen.mjs",
+        "serve": "node scripts/serve.mjs"
+    }
+}

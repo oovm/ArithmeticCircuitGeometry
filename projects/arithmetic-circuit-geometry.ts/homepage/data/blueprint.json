@@ -1,0 +1,181 @@
+{
+  "schema": "acg.blueprint/v1",
+  "toolchain": {
+    "lean": "leanprover/lean4:v4.36.0",
+    "mathlib": "v4.36.0",
+    "mathlibRev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "theorems": [
+    {
+      "id": "batch.overhead",
+      "status": "checked-lean",
+      "statement": "设批量尺度 C n ≥ 1，拼接因子 c ≥ 1 固定且 C (m+n) ≤ c * C m * C n，则 log2 (C n) / n 收敛，极限等于 inf_{n≥1} log2 (c * C n) / n。只在极限中消去固定开销，下确界中保留它。",
+      "assumptions": ["C : ℕ → ℝ", "∀ n, 1 ≤ C n", "1 ≤ c", "∀ m n, C (m+n) ≤ c * C m * C n"],
+      "depends": [],
+      "chapter": "0",
+      "lean": ["ACG.tendsto_log2_batch"],
+      "verified": {
+        "commit": "5b51127",
+        "axioms": ["propext", "Classical.choice", "Quot.sound"]
+      }
+    },
+    {
+      "id": "algebra.basic",
+      "status": "checked-lean",
+      "statement": "基本命题：S 为单调、并行可加、S 1 = 0、S U = 1 的实值读数时，X ⊑ Y ∥ U^{∥ b} 蕴含 b ≥ S X - S Y。",
+      "assumptions": ["ResourceTheory R", "Ruler S"],
+      "depends": [],
+      "chapter": "1",
+      "lean": ["ACG.Ruler.cost_lower_bound", "ACG.Ruler.le_cost_of_pow_le", "ACG.Ruler.bounds_of_squeeze"],
+      "verified": {
+        "commit": "5b51127",
+        "axioms": ["propext", "Classical.choice", "Quot.sound"]
+      }
+    },
+    {
+      "id": "algebra.collapse",
+      "status": "checked-lean",
+      "statement": "白盒夹逼：U^{∥ l n} ⊑ X^{∥ n} ⊑ U^{∥ u n} 且 l n / n、u n / n 同趋于 r 时，每把尺子在 X 上都取 r；另有尺子存在时谱为单点 {r}。",
+      "assumptions": ["ResourceTheory R", "双向夹逼成立", "两个收敛假设", "单点结论需 Nonempty (Ruler R)"],
+      "depends": ["algebra.basic"],
+      "chapter": "1,2",
+      "lean": ["ACG.ruler_eq_of_squeeze", "ACG.spectrum_singleton_of_squeeze"],
+      "verified": {
+        "commit": "5b51127",
+        "axioms": ["propext", "Classical.choice", "Quot.sound"]
+      }
+    },
+    {
+      "id": "spectrum.two-axis",
+      "status": "checked-lean",
+      "statement": "两轴模型 (ℕ², +, U=(1,1)) 上尺子完全分类为权重族 S_t(a,b)=t·a+(1-t)·b，t∈[0,1]；(2,1) 与 (1,2) 的谱同为 [1,2] 但端点胜负相反且两资源互不可比。空谱条件：U ∥ U ⊑ U 时尺子不存在、一切谱为空。",
+      "assumptions": ["分类需单调、可加、归一化三条件", "空谱需 U*U ≤ U"],
+      "depends": ["algebra.basic"],
+      "chapter": "2,7",
+      "lean": [
+        "ACG.TwoAxis.ruler_classification",
+        "ACG.TwoAxis.spectrum_twoAxis_fst",
+        "ACG.TwoAxis.spectrum_twoAxis_snd",
+        "ACG.TwoAxis.weighted_endpoint_conflict",
+        "ACG.TwoAxis.twoAxis_incomparable",
+        "ACG.not_nonempty_ruler_of_U_sq_le",
+        "ACG.Collapsed.spectrum_empty"
+      ],
+      "verified": {
+        "commit": "5b51127",
+        "axioms": ["propext", "Classical.choice", "Quot.sound"]
+      }
+    },
+    {
+      "id": "protocol.eq.oneway",
+      "status": "checked-lean",
+      "statement": "确定性单向相等性：n 位精确协议的最坏定长消息至少 n 比特；直接发送输入达到此界。",
+      "assumptions": ["单轮", "无随机", "精确", "定长消息", "左端先发"],
+      "depends": ["algebra.basic"],
+      "chapter": "3",
+      "lean": [
+        "ACG.Applications.collision_fails",
+        "ACG.Applications.encode_injective",
+        "ACG.Applications.card_message_ge_card_input",
+        "ACG.Applications.bits_ge_width",
+        "ACG.Applications.sendAll_computes",
+        "ACG.Applications.eq_exact_cost"
+      ],
+      "experiments": [
+        { "schema": "acg.result/v1", "scope": "checked-finite", "note": "acg audit：16 张一比特编码表全部存在碰撞，恒等协议重放 16 对输入无误" }
+      ],
+      "verified": {
+        "commit": "141cc5a",
+        "axioms": ["propext", "Classical.choice", "Quot.sound"]
+      }
+    },
+    {
+      "id": "geometry.star.three",
+      "status": "checked-lean",
+      "statement": "任意伪度量与三终端 a,b,c、中转 o：(d(a,b)+d(b,c)+d(c,a))/2 ≤ d(a,o)+d(b,o)+d(c,o)。",
+      "assumptions": ["伪度量公理"],
+      "depends": ["algebra.basic"],
+      "chapter": "4",
+      "lean": ["ACG.Geometry.star_three", "ACG.Geometry.star_three_of_le"],
+      "verified": {
+        "commit": "5ea9855",
+        "axioms": ["propext", "Classical.choice", "Quot.sound"]
+      }
+    },
+    {
+      "id": "dynamics.chain",
+      "status": "checked-lean",
+      "statement": "同一尺子同一条链 X_{i+1} ⊑ X_i 上，S X_N + Σ D_i = S X_0，D_i ≥ 0；零步时和为空；排除准则 L + D > B。",
+      "assumptions": ["同一候选、同一谱点"],
+      "depends": ["algebra.basic"],
+      "chapter": "5,6",
+      "lean": ["ACG.Dynamics.dissipation_nonneg", "ACG.Dynamics.dissipation_identity", "ACG.Dynamics.candidate_excluded"],
+      "verified": {
+        "commit": "84f24cc",
+        "axioms": ["propext", "Classical.choice", "Quot.sound"]
+      }
+    },
+    {
+      "id": "dynamics.stop.bounded",
+      "status": "planned",
+      "statement": "非负适应可积剩余量 M_t 满足 0 ≤ M_t - E[M_{t+1} | F_t] ≤ Δ 时，有界停时 τ 给出 E M_0 - E M_τ = E A_τ ≤ Δ E τ。",
+      "assumptions": ["滤子", "条件漂移", "停时有界"],
+      "depends": ["dynamics.chain"],
+      "chapter": "6,7",
+      "lean": [],
+      "verified": null
+    },
+    {
+      "id": "adder.carry",
+      "status": "checked-lean",
+      "statement": "全加器进位：F₂ 上 (a+c)(b+c)+c = ab+bc+ca；整数守恒 a+b+c = sum + 2·carry；(sum, carry) 读数只区分 1 的个数、非单射。",
+      "assumptions": ["三输入单级全加器", "丢弃位每位置只计一次"],
+      "depends": ["dynamics.chain"],
+      "chapter": "5",
+      "lean": ["ACG.Applications.carry_eq_bilinear", "ACG.Applications.bit_sum_conservation", "ACG.Applications.sumCarrier_not_injective"],
+      "verified": {
+        "commit": "b67da26",
+        "axioms": ["propext", "Classical.choice", "Quot.sound"]
+      }
+    },
+    {
+      "id": "mason.degree",
+      "status": "checked-lean",
+      "statement": "Mason–Stothers 右半边：非常数 A, B 时辅助多项式 W = A'B - AB' 满足 deg W ≤ deg A + deg B - 1；W(A, A+B) = W(A, B)。左半边（重数和 ≤ deg W）与 rad 不等式仍属 planned。",
+      "assumptions": ["域上多项式", "deg A ≥ 1", "deg B ≥ 1", "正特征下 W ≠ 0 须逐例检查"],
+      "depends": [],
+      "chapter": "5",
+      "lean": ["ACG.Applications.masonW", "ACG.Applications.masonW_natDegree_bound", "ACG.Applications.masonW_alt"],
+      "verified": {
+        "commit": "db4b371",
+        "axioms": ["propext", "Classical.choice", "Quot.sound"]
+      }
+    },
+    {
+      "id": "protocol.closure",
+      "status": "checked-lean",
+      "statement": "协议原语生成闭包：尺子对每条原语单调则对整个闭包单调；路由原语 C_pr ⊑ C_pq ∥ C_qr 给出谱三角不等式。条件分支、反馈、随机混合等规则须逐条补充。",
+      "assumptions": ["原语集 G", "闭包仅含自反、传递、并行上下文"],
+      "depends": ["algebra.basic"],
+      "chapter": "3,4",
+      "lean": ["ACG.Protocol.ruler_monotone_closure", "ACG.Protocol.routing_spectrum_le"],
+      "verified": {
+        "commit": "4ccaef7",
+        "axioms": ["propext", "Classical.choice", "Quot.sound"]
+      }
+    },
+    {
+      "id": "variation.compact",
+      "status": "checked-lean",
+      "statement": "非空紧可行集上连续目标取到最大值；实例为原点锚定、统一半径约束的有限端口坐标盒。",
+      "assumptions": ["非空", "紧", "连续", "半径非负"],
+      "depends": [],
+      "chapter": "7",
+      "lean": ["ACG.Variational.box_compact", "ACG.Variational.anchoredBox_compact", "ACG.Variational.exists_max_on_anchoredBox"],
+      "verified": {
+        "commit": "5f2278e",
+        "axioms": ["propext", "Classical.choice", "Quot.sound"]
+      }
+    }
+  ]
+}
