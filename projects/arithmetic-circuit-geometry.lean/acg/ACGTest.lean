@@ -4,3 +4,4 @@ import ACGTest.Geometry
 import ACGTest.Dynamics
 import ACGTest.Variational
 import ACGTest.Parallel
+import ACGTest.Mason
