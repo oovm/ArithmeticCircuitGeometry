@@ -1,8 +1,5 @@
 [workspace]
-members = ["projects/*"]
-exclude = [
-    "projects/.DS_Store",
-]
+members = []
 
 [profile.release]
 lto = true
