@@ -31,4 +31,4 @@ $$
 
 **解。** 不能。固定随机结果，Alice 的两种输入给 Bob 留下相同记录却要求相反答案。若允许 Alice 再发一比特，直接发送即可。能读到同一个随机结果与能传递后来选择的输入，是两种不同的接口能力。
 
-对应命题：`protocol.observation`。下一题：[一次消息怎样区分四种输入](./03-ports-and-protocols.md)。
+对应命题：`protocol.observation`。下一讲：[五个三元符号能装进几比特](./00-batches.md)。

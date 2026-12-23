@@ -4,6 +4,8 @@
 `blueprint/` 是定理索引与形式化对应。讲次是展示位置，Lean 全名是证明位置，
 二者允许独立变化，靠稳定的 Blueprint ID 连接。
 
+**读书顺序。** [电路与代数 ACG](./chapters/00-batches.md) → [几何](./chapters/07-geometry.md) → [ATG 与数论应用](./chapters/09-arithmetic-tensors.md) → [动态 ACG](./chapters/12-dynamics.md)。[从前言开始](./chapters/00-interface.md)。讲义先完成静态上下界，再增加几何、算术和时间方面的假设。Lean 按命题实际所需的模块导入。
+
 ## 状态定义
 
 | 状态 | 含义 |

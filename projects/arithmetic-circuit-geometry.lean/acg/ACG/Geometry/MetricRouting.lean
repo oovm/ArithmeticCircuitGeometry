@@ -13,7 +13,7 @@ structure PseudoMetric (α : Type u) where
   symm : ∀ x y, dist x y = dist y x
   triangle : ∀ x y z, dist x z ≤ dist x y + dist y z
 
-/-- `geometry.star.three`（蓝图 §4，ACGN 第 4 讲）：对任意伪度量与三个终端
+/-- `geometry.star.three`（蓝图 §4，ACGN 端口距离）：对任意伪度量与三个终端
 `a, b, c`，把三条经 `o` 中转的三角不等式相加，得半周长下界
 
 `(d(a,b) + d(b,c) + d(c,a)) / 2 ≤ d(a,o) + d(b,o) + d(c,o)`。

@@ -12,7 +12,7 @@
       "statement": "设批量尺度 C n ≥ 1，拼接因子 c ≥ 1 固定且 C (m+n) ≤ c * C m * C n，则 log2 (C n) / n 收敛，极限等于 inf_{n≥1} log2 (c * C n) / n。只在极限中消去固定开销，下确界中保留它。",
       "assumptions": ["C : ℕ → ℝ", "∀ n, 1 ≤ C n", "1 ≤ c", "∀ m n, C (m+n) ≤ c * C m * C n"],
       "depends": [],
-      "chapter": "0",
+      "chapter": "0,5",
       "lean": ["ACG.tendsto_log2_batch"],
       "verified": {
         "commit": "5b51127",
@@ -38,7 +38,7 @@
       "statement": "白盒夹逼：U^{∥ l n} ⊑ X^{∥ n} ⊑ U^{∥ u n} 且 l n / n、u n / n 同趋于 r 时，每个熵函数在 X 上都取 r；另有熵函数存在时谱为单点 {r}。",
       "assumptions": ["ResourceTheory R", "双向夹逼成立", "两个收敛假设", "单点结论需 Nonempty (EntropyFunction R)"],
       "depends": ["algebra.basic"],
-      "chapter": "1,2",
+      "chapter": "1",
       "lean": ["ACG.entropy_eq_of_squeeze", "ACG.spectrum_singleton_of_squeeze"],
       "verified": {
         "commit": "65a38d4",
@@ -51,7 +51,7 @@
       "statement": "两轴模型 (ℕ², +, U=(1,1)) 上熵函数完全分类为权重族 S_t(a,b)=t·a+(1-t)·b，t∈[0,1]；(2,1) 与 (1,2) 的谱同为 [1,2] 但端点胜负相反且两资源互不可比。空谱条件：U ∥ U ⊑ U 时熵函数不存在、一切谱为空。",
       "assumptions": ["分类需单调、可加、归一化三条件", "空谱需 U*U ≤ U"],
       "depends": ["algebra.basic"],
-      "chapter": "2,7",
+      "chapter": "2",
       "lean": [
         "ACG.TwoAxis.entropyFunction_classification",
         "ACG.TwoAxis.spectrum_twoAxis_fst",
@@ -72,7 +72,7 @@
       "statement": "目标在接口记录的每个原像上恒定，等价于存在对所有可达记录正确的解码器。确定性后处理不会增加区分度，重复三份记录不改变可恢复的目标。先发消息后获知问题时，消息必须确定整行答案。",
       "assumptions": ["只凭可见记录", "本地计算不限", "确定性精确恢复"],
       "depends": [],
-      "chapter": "3,4",
+      "chapter": "3,4,5",
       "lean": ["ACG.Protocol.determines_iff_decoder", "ACG.Protocol.Determines.of_postprocess", "ACG.Protocol.determines_three_copies", "ACG.Protocol.QueryProtocol.determines_row"],
       "verified": {
         "commit": "6a2d5a3",
@@ -105,10 +105,10 @@
     {
       "id": "geometry.star.three",
       "status": "checked-lean",
-      "statement": "选读：任意伪度量与三终端 a,b,c、中转 o：(d(a,b)+d(b,c)+d(c,a))/2 ≤ d(a,o)+d(b,o)+d(c,o)。",
+      "statement": "任意伪度量与三终端 a,b,c、中转 o：(d(a,b)+d(b,c)+d(c,a))/2 ≤ d(a,o)+d(b,o)+d(c,o)。",
       "assumptions": ["伪度量公理"],
       "depends": [],
-      "chapter": "4",
+      "chapter": "7",
       "lean": ["ACG.Geometry.star_three", "ACG.Geometry.star_three_of_le"],
       "verified": {
         "commit": "6a2d5a3",
@@ -118,10 +118,10 @@
     {
       "id": "geometry.four-ports",
       "status": "checked-lean",
-      "statement": "选读：平方中点条件推出平方四边形不等式。四端口的两项切分计数取平均后满足伪度量公理，却不能保距映入任何满足该条件的伪度量空间。",
+      "statement": "平方中点条件推出平方四边形不等式。四端口的两项切分计数取平均后满足伪度量公理，却不能保距映入任何满足该条件的伪度量空间。",
       "assumptions": ["环境空间须对每对端点存在适用于所有观察点的同一个中点", "四端按两位是否相异计数，权重各为 1/2"],
       "depends": ["spectrum.two-axis"],
-      "chapter": "4",
+      "chapter": "7",
       "lean": ["ACG.Geometry.quadrilateral_of_squared_midpoints", "ACG.Geometry.FourPorts.no_midpoint_embedding"],
       "verified": {
         "commit": "65a38d4",
@@ -132,9 +132,9 @@
       "id": "dynamics.chain",
       "status": "checked-lean",
       "statement": "固定同一熵函数，在同一条链 X_{i+1} ⊑ X_i 上，S X_N + Σ D_i = S X_0，D_i ≥ 0；零步时和为空；排除准则 L + D > B。",
-      "assumptions": ["同一候选、同一谱点"],
+      "assumptions": ["同一条合法转换链、同一个熵函数"],
       "depends": ["algebra.basic"],
-      "chapter": "5,6",
+      "chapter": "12",
       "lean": ["ACG.Dynamics.dissipation_nonneg", "ACG.Dynamics.dissipation_identity", "ACG.Dynamics.candidate_excluded"],
       "verified": {
         "commit": "65a38d4",
@@ -143,11 +143,11 @@
     },
     {
       "id": "dynamics.stop.bounded",
-      "status": "planned",
+      "status": "paper",
       "statement": "非负适应可积剩余量 M_t 满足 0 ≤ M_t - E[M_{t+1} | F_t] ≤ Δ 时，有界停时 τ 给出 E M_0 - E M_τ = E A_τ ≤ Δ E τ。",
       "assumptions": ["滤子", "条件漂移", "停时有界"],
       "depends": ["dynamics.chain"],
-      "chapter": "6,7",
+      "chapter": "13",
       "lean": [],
       "verified": null
     },
@@ -170,7 +170,7 @@
       "statement": "Mason–Stothers 右半边：非常数 A, B 时辅助多项式 W = A'B - AB' 满足 deg W ≤ deg A + deg B - 1；W(A, A+B) = W(A, B)。此条目仅对应次数上界与改写恒等式。",
       "assumptions": ["域上多项式", "deg A ≥ 1", "deg B ≥ 1", "正特征下 W ≠ 0 须逐例检查"],
       "depends": [],
-      "chapter": "5",
+      "chapter": "10",
       "lean": ["ACG.Applications.masonW", "ACG.Applications.masonW_natDegree_bound", "ACG.Applications.masonW_alt"],
       "verified": {
         "commit": "6a2d5a3",
@@ -183,7 +183,7 @@
       "statement": "协议原语生成闭包：熵函数对每条原语单调则对整个闭包单调；路由原语 C_pr ⊑ C_pq ∥ C_qr 给出谱三角不等式。条件分支、反馈、随机混合等规则须逐条补充。",
       "assumptions": ["原语集 G", "闭包仅含自反、传递、并行上下文", "转发结论另需所有三端之间均有指定的顺序转发规约"],
       "depends": ["algebra.basic"],
-      "chapter": "3,4",
+      "chapter": "4",
       "lean": ["ACG.Protocol.entropy_monotone_closure", "ACG.Protocol.routing_spectrum_le"],
       "verified": {
         "commit": "65a38d4",
@@ -196,7 +196,7 @@
       "statement": "每个合法协议都能由代价不更高的有限候选替代时，候选集中的最优协议达到全局最小代价。",
       "assumptions": ["非空有限候选集", "候选均合法", "代价线性有序", "替换覆盖所有合法协议"],
       "depends": [],
-      "chapter": "7",
+      "chapter": "6,13",
       "lean": ["ACG.Variational.exists_optimal_of_finite_cover"],
       "verified": {
         "commit": "6a2d5a3",

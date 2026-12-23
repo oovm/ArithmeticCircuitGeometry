@@ -13,12 +13,15 @@ const parsePair = (line) => {
   return m ? [Number(m[1]), Number(m[2])] : null;
 };
 
+const statusClass = (status) => status === "checked-lean" ? "checked" : status === "paper" ? "paper" : "planned";
+const firstLecture = (entry) => Number.parseInt(entry.chapter, 10);
+
 const claim = blueprint.theorems.find((t) => t.id === "protocol.eq.oneway");
 document.getElementById("claim-body").innerHTML = `
   <dl class="kv">
     <dt>陈述</dt><dd>${claim.statement}</dd>
     <dt>模型</dt><dd>${audit.one_bit.model}</dd>
-    <dt>证明状态</dt><dd><span class="pill ${claim.status === "checked-lean" ? "checked" : "planned"}">${claim.status}</span></dd>
+    <dt>证明状态</dt><dd><span class="pill ${statusClass(claim.status)}">${claim.status}</span></dd>
     <dt>Lean 声明</dt><dd class="mono">${claim.lean.join(" · ") || "—"}</dd>
     <dt>核验</dt><dd class="mono">${claim.verified ? `commit ${claim.verified.commit} · axioms ${claim.verified.axioms.join(", ")}` : "—"}</dd>
   </dl>`;
@@ -59,12 +62,14 @@ document.getElementById("blueprint-body").innerHTML = `
     <thead><tr><th>ID</th><th>状态</th><th>Lean 声明</th><th>讲义</th></tr></thead>
     <tbody>
       ${blueprint.theorems
+        .slice()
+        .sort((a, b) => firstLecture(a) - firstLecture(b))
         .map(
           (t) => `<tr>
             <td class="mono">${t.id}</td>
-            <td><span class="pill ${t.status === "checked-lean" ? "checked" : "planned"}">${t.status}</span></td>
+            <td><span class="pill ${statusClass(t.status)}">${t.status}</span></td>
             <td class="mono">${t.lean.length ? t.lean.length + " 项" : "—"}</td>
-            <td class="mono">第 ${t.chapter} 讲</td>
+            <td class="mono">第 ${t.chapter.split(",").join("、")} 讲</td>
           </tr>`
         )
         .join("")}
