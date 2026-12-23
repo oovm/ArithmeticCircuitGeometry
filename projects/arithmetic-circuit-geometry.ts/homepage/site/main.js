@@ -59,7 +59,7 @@ document.getElementById("sweep-body").innerHTML = `
 
 document.getElementById("blueprint-body").innerHTML = `
   <table>
-    <thead><tr><th>ID</th><th>状态</th><th>Lean 声明</th><th>讲义</th></tr></thead>
+    <thead><tr><th>ID</th><th>状态</th><th>Lean 声明</th><th>书后推演</th></tr></thead>
     <tbody>
       ${blueprint.theorems
         .slice()
@@ -69,7 +69,7 @@ document.getElementById("blueprint-body").innerHTML = `
             <td class="mono">${t.id}</td>
             <td><span class="pill ${statusClass(t.status)}">${t.status}</span></td>
             <td class="mono">${t.lean.length ? t.lean.length + " 项" : "—"}</td>
-            <td class="mono">第 ${t.chapter.split(",").join("、")} 讲</td>
+            <td class="mono">${t.chapter.split(",").join("、")}</td>
           </tr>`
         )
         .join("")}

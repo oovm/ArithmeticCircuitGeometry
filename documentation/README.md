@@ -1,17 +1,26 @@
-# ACG 文档与形式化蓝图
+# ACGN · 消息走了多远
 
-本目录承载两类内容：`chapters/` 是讲义《电路、熵谱与变分演化》（ACGN）正文，
-`blueprint/` 是定理索引与形式化对应。讲次是展示位置，Lean 全名是证明位置，
-二者允许独立变化，靠稳定的 Blueprint ID 连接。
+**[翻开四册故事](./chapters/README.md)**　从[海上亮了三盏灯](./chapters/00-interface.md)开始，或直接去找[画不出的渡口](./chapters/07-geometry.md)、[八和九在等谁](./chapters/09b-powerful.md)、[第一把钥匙就开了门](./chapters/12-dynamics.md)。
 
-**读书顺序。** [电路与代数 ACG](./chapters/00-batches.md) → [几何](./chapters/07-geometry.md) → [ATG 与数论应用](./chapters/09-arithmetic-tensors.md) → [动态 ACG](./chapters/12-dynamics.md)。[从前言开始](./chapters/00-interface.md)。讲义先完成静态上下界，再增加几何、算术和时间方面的假设。Lean 按命题实际所需的模块导入。
+[再算一步](./notes/README.md)保留原来的数学推演、习题与实验。[故事背后的论文](./notes/reading.md)逐篇说明第三册所用的研究结果。下面的资料供需要核对定义、证明和形式化状态的读者使用。
+
+## 书名、主题和定理索引
+
+| 册名 | 主题 | 书后推演 |
+| --- | --- | --- |
+| [一盏灯的极限](./chapters/00-interface.md) | 电路与代数 ACG | 序、0–6 |
+| [地图上没有的路](./chapters/07-geometry.md) | 度量几何与张量谱 | 7–8 |
+| [整数的另一张脸](./chapters/09-arithmetic-tensors.md) | ATG 与数论 | 9–11、论文出处 |
+| [再问一次](./chapters/12-dynamics.md) | 动态 ACG | 12–13 |
+
+`blueprint/index.json` 中的 `chapter` 是书后推演编号。正文标题、主题、推演编号与 Lean 声明分别维护，定理以 Blueprint ID 标识。阅读顺序不规定 Lean 的导入顺序。
 
 ## 状态定义
 
 | 状态 | 含义 |
 | --- | --- |
 | `planned` | 命题与假设已在蓝图定稿，尚无机器核验证明 |
-| `paper` | 讲义完成且可复核 |
+| `paper` | 纸面证明已写出且可复核 |
 | `checked-lean` | 已构建具体声明、核对量词与常数、记录工具链与公理检查 |
 
 升为 `checked-lean` 前须核对量词、常数和模型；若只证明特例，给特例独立 ID。
@@ -21,7 +30,7 @@ ID，但不改变证明状态。
 ## 索引
 
 - [blueprint/index.json](./blueprint/index.json)：机器可读的定理索引。
-- [chapters/README.md](./chapters/README.md)：讲义目录与锚点。
+- [chapters/README.md](./chapters/README.md)：四册故事目录。
 - [references.bib](./references.bib)：文献库。
 
 ## 按问题导入
