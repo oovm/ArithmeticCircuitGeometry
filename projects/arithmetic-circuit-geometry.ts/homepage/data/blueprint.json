@@ -22,13 +22,13 @@
     {
       "id": "algebra.basic",
       "status": "checked-lean",
-      "statement": "基本命题：S 为单调、并行可加、S 1 = 0、S U = 1 的实值读数时，X ⊑ Y ∥ U^{∥ b} 蕴含 b ≥ S X - S Y。",
-      "assumptions": ["ResourceTheory R", "S : Entropy R"],
+      "statement": "基本命题：对任意熵函数 S，若 X ⊑ Y ∥ U^{∥ b}，则 b ≥ S X - S Y。",
+      "assumptions": ["ResourceTheory R", "S : EntropyFunction R"],
       "depends": [],
       "chapter": "1",
-      "lean": ["ACG.Entropy.cost_lower_bound", "ACG.Entropy.le_cost_of_pow_le", "ACG.Entropy.bounds_of_squeeze"],
+      "lean": ["ACG.EntropyFunction.cost_lower_bound", "ACG.EntropyFunction.le_cost_of_pow_le", "ACG.EntropyFunction.bounds_of_squeeze"],
       "verified": {
-        "commit": "6a2d5a3",
+        "commit": "65a38d4",
         "axioms": ["propext", "Classical.choice", "Quot.sound"]
       }
     },
@@ -36,12 +36,12 @@
       "id": "algebra.collapse",
       "status": "checked-lean",
       "statement": "白盒夹逼：U^{∥ l n} ⊑ X^{∥ n} ⊑ U^{∥ u n} 且 l n / n、u n / n 同趋于 r 时，每个熵函数在 X 上都取 r；另有熵函数存在时谱为单点 {r}。",
-      "assumptions": ["ResourceTheory R", "双向夹逼成立", "两个收敛假设", "单点结论需 Nonempty (Entropy R)"],
+      "assumptions": ["ResourceTheory R", "双向夹逼成立", "两个收敛假设", "单点结论需 Nonempty (EntropyFunction R)"],
       "depends": ["algebra.basic"],
       "chapter": "1,2",
       "lean": ["ACG.entropy_eq_of_squeeze", "ACG.spectrum_singleton_of_squeeze"],
       "verified": {
-        "commit": "6a2d5a3",
+        "commit": "65a38d4",
         "axioms": ["propext", "Classical.choice", "Quot.sound"]
       }
     },
@@ -53,16 +53,16 @@
       "depends": ["algebra.basic"],
       "chapter": "2,7",
       "lean": [
-        "ACG.TwoAxis.entropy_classification",
+        "ACG.TwoAxis.entropyFunction_classification",
         "ACG.TwoAxis.spectrum_twoAxis_fst",
         "ACG.TwoAxis.spectrum_twoAxis_snd",
         "ACG.TwoAxis.weighted_endpoint_conflict",
         "ACG.TwoAxis.twoAxis_incomparable",
-        "ACG.not_nonempty_entropy_of_U_sq_le",
+        "ACG.not_nonempty_entropyFunction_of_U_sq_le",
         "ACG.Collapsed.spectrum_empty"
       ],
       "verified": {
-        "commit": "6a2d5a3",
+        "commit": "65a38d4",
         "axioms": ["propext", "Classical.choice", "Quot.sound"]
       }
     },
@@ -124,7 +124,7 @@
       "chapter": "4",
       "lean": ["ACG.Geometry.quadrilateral_of_squared_midpoints", "ACG.Geometry.FourPorts.no_midpoint_embedding"],
       "verified": {
-        "commit": "6a2d5a3",
+        "commit": "65a38d4",
         "axioms": ["propext", "Classical.choice", "Quot.sound"]
       }
     },
@@ -137,7 +137,7 @@
       "chapter": "5,6",
       "lean": ["ACG.Dynamics.dissipation_nonneg", "ACG.Dynamics.dissipation_identity", "ACG.Dynamics.candidate_excluded"],
       "verified": {
-        "commit": "6a2d5a3",
+        "commit": "65a38d4",
         "axioms": ["propext", "Classical.choice", "Quot.sound"]
       }
     },
@@ -186,7 +186,7 @@
       "chapter": "3,4",
       "lean": ["ACG.Protocol.entropy_monotone_closure", "ACG.Protocol.routing_spectrum_le"],
       "verified": {
-        "commit": "6a2d5a3",
+        "commit": "65a38d4",
         "axioms": ["propext", "Classical.choice", "Quot.sound"]
       }
     },
