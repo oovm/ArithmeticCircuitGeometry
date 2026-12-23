@@ -13,6 +13,8 @@
 | [整数的另一张脸](./chapters/09-arithmetic-tensors.md) | ATG 与数论 | 9–11、论文出处 |
 | [再问一次](./chapters/12-dynamics.md) | 动态 ACG | 12–13 |
 
+第一册里，[《把电影倒过来放》](./chapters/01-circuits.md)讲白盒电路与熵，[《倒不过来的那根线》](./chapters/02-spectrum.md)讲黑盒电路与熵谱。前一篇看两种记录怎样互相还原，后一篇看为什么一条去程线不能替代一条回程线。
+
 `blueprint/index.json` 中的 `chapter` 是书后推演编号。正文标题、主题、推演编号与 Lean 声明分别维护，定理以 Blueprint ID 标识。阅读顺序不规定 Lean 的导入顺序。
 
 ## 状态定义
