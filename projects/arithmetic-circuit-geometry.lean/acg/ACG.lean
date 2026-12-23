@@ -1,7 +1,7 @@
 import ACG.Foundation
 import ACG.Algebra
 import ACG.Protocol
-import ACG.Geometry
 import ACG.Dynamics
-import ACG.Variational
-import ACG.Applications
+
+/-! Protocols and information bounds. Import the relevant application or geometry
+module separately; ACG.All collects every optional topic. -/

@@ -4,7 +4,7 @@ namespace ACG
 namespace Protocol
 
 /-- 协议原语生成下的模拟闭包（蓝图 §1）：`G x y` 读作"原语允许用 `y` 实现 `x`"。
-闭包加入自反、传递与并行上下文；条件分支、共享子电路、反馈和随机混合等构造规则
+闭包加入自反、传递与并行上下文；条件分支、子电路输出复用、反馈和随机混合等构造规则
 必须逐条补充并分别验证保持所需不等式，不得默认封闭。 -/
 inductive SimulClosure {R : Type u} [ResourceTheory R] (G : R → R → Prop) : R → R → Prop where
   | primitive {x y} : G x y → SimulClosure G x y
@@ -13,9 +13,9 @@ inductive SimulClosure {R : Type u} [ResourceTheory R] (G : R → R → Prop) : 
   | parallelLeft {x y z : R} : SimulClosure G x y → SimulClosure G (z * x) (z * y)
   | parallelRight {x y z : R} : SimulClosure G x y → SimulClosure G (x * z) (y * z)
 
-/-- 单调性提升（蓝图 §1 基本命题的生成推导形式）：尺子对每条原语单调，
+/-- 单调性提升（蓝图 §1 基本命题的生成推导形式）：熵函数对每条原语单调，
 则对整个闭包单调——"对所有协议验证"归结为"对生成规则验证"。 -/
-theorem ruler_monotone_closure {R : Type u} [ResourceTheory R] (S : Ruler R)
+theorem entropy_monotone_closure {R : Type u} [ResourceTheory R] (S : Entropy R)
     {G : R → R → Prop} (hG : ∀ x y, G x y → S x ≤ S y) :
     ∀ x y, SimulClosure G x y → S x ≤ S y := by
   intro x y h
@@ -34,10 +34,10 @@ theorem ruler_monotone_closure {R : Type u} [ResourceTheory R] (S : Ruler R)
 合法谱读数满足三角不等式 `S C_pr ≤ S C_pq + S C_qr`。
 原语 `C_pr ⊑ C_pq ∥ C_qr` 在信道模型上的单调性验证归协议语义层；
 单轮同步且不能先等第一条消息再转发时，该原语不成立，不可套用本推论。 -/
-theorem routing_spectrum_le {R : Type u} [ResourceTheory R] {α : Type v} (S : Ruler R)
-    (C : α → α → R) (hrelay : ∀ p q r : α, S (C p r) ≤ S (C p q * C q r)) (p q r : α) :
+theorem routing_spectrum_le {R : Type u} [ResourceTheory R] {α : Type v} (S : Entropy R)
+    (C : α → α → R) (hrelay : ∀ p q r : α, C p r ≤ C p q * C q r) (p q r : α) :
     S (C p r) ≤ S (C p q) + S (C q r) := by
-  have h := hrelay p q r
+  have h := S.monotone' (hrelay p q r)
   rw [S.map_mul'] at h
   exact h
 

@@ -1,4 +1,7 @@
-import ACG
+import ACG.Variational
+import ACG.Variational.CoordinateBox
+
+#print axioms ACG.Variational.exists_optimal_of_finite_cover
 
 namespace ACGTest
 

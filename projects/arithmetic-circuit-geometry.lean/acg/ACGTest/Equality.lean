@@ -1,4 +1,4 @@
-import ACG
+import ACG.Applications.Equality
 
 namespace ACGTest
 

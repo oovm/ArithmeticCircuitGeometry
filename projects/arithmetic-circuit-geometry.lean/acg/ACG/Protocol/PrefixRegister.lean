@@ -1,4 +1,5 @@
-import ACG.Protocol.AnswerRows
+import Mathlib.Data.Fintype.Card
+import Mathlib.Data.List.Basic
 
 namespace ACG.Protocol
 

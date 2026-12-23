@@ -44,12 +44,12 @@ theorem bits_ge_width (n μbits : ℕ)
   simp only [Fintype.card_fun, Fintype.card_fin] at hcard
   exact (Nat.pow_le_pow_iff_right (by norm_num)).mp hcard
 
-/-- 侧信道构造：直接发送输入，消息空间即输入空间。 -/
+/-- 上界构造：直接发送输入，消息空间即输入空间。 -/
 def sendAll (α : Type) [DecidableEq α] : OneWay α α where
   encode := fun a => a
   decode := fun m b => decide (m = b)
 
-/-- 侧信道正确性：直接发送达到下界。 -/
+/-- 协议正确性：直接发送达到下界。 -/
 theorem sendAll_computes (α : Type) [DecidableEq α] : Computes (sendAll α) (eqRel α) :=
   fun _ _ => rfl
 

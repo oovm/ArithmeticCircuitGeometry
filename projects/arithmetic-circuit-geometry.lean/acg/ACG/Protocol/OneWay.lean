@@ -1,5 +1,3 @@
-import Mathlib
-
 namespace ACG
 namespace Protocol
 

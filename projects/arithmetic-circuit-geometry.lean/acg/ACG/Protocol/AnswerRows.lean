@@ -1,4 +1,6 @@
-import ACG.Protocol.OneWay
+import Mathlib.SetTheory.Cardinal.Finite
+import Mathlib.Data.Set.Finite.Range
+import ACG.Protocol.Observation
 
 namespace ACG.Protocol
 
@@ -15,11 +17,17 @@ variable {I Q A M : Type}
 def Answers (p : QueryProtocol I Q A M) (task : I → Q → A) : Prop :=
   ∀ i q, p.decode (p.encode i) q = task i q
 
-/-- A shared message forces identical answers to every possible later question. -/
+/-- Equal messages imply equal answers to every later question. -/
 theorem row_eq_of_encode_eq (p : QueryProtocol I Q A M) {task : I → Q → A}
     (h : p.Answers task) {i j : I} (hm : p.encode i = p.encode j) : task i = task j := by
   funext q
   rw [← h i q, ← h j q, hm]
+
+/-- A single message must determine the whole answer row, even when only
+one question is asked in each run. -/
+theorem determines_row (p : QueryProtocol I Q A M) {task : I → Q → A}
+    (h : p.Answers task) : Determines p.encode task :=
+  fun _ _ he => p.row_eq_of_encode_eq h he
 
 /-- Decoding every question maps the used messages onto the distinct answer rows. -/
 def rowOfMessage (p : QueryProtocol I Q A M) {task : I → Q → A}
@@ -38,8 +46,8 @@ theorem card_rows_le_used_messages [Finite I] (p : QueryProtocol I Q A M)
     {task : I → Q → A} (h : p.Answers task) :
     Nat.card (Set.range task) ≤ Nat.card (Set.range p.encode) := by
   classical
-  letI := Fintype.ofFinite (Set.range task)
-  letI := Fintype.ofFinite (Set.range p.encode)
+  let _ := Fintype.ofFinite (Set.range task)
+  let _ := Fintype.ofFinite (Set.range p.encode)
   simpa only [Nat.card_eq_fintype_card] using
     Fintype.card_le_of_surjective _ (p.rowOfMessage_surjective h)
 

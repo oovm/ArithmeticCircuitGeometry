@@ -1,4 +1,8 @@
 import ACG.Protocol.AnswerRows
+import Mathlib.Algebra.Group.Action.Pi
+import Mathlib.GroupTheory.GroupAction.FixingSubgroup
+import Mathlib.GroupTheory.GroupAction.Quotient
+import Mathlib.GroupTheory.Index
 
 namespace ACG.Applications.GroupQuery
 

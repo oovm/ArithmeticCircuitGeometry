@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Linarith
 
 namespace ACG
 namespace Geometry
@@ -28,8 +29,7 @@ theorem star_three (d : PseudoMetric α) (a b c o : α) :
   rw [d.symm o a] at h3
   linarith
 
-/-- 树路径版本：三条树路径把子树每条边走恰好两次，同一论证给出半周长下界。
-这里以"每条边至少支付一次、路径可接续"的抽象形式记录前提，供后续协议实例引用。 -/
+/-- 只需三条经指定端口中转的不等式和相应的反向等式，无需假设全局伪度量。 -/
 theorem star_three_of_le {α : Type u} (d : α → α → ℝ) (a b c o : α)
     (h1 : d a b ≤ d a o + d o b)
     (h2 : d b c ≤ d b o + d o c)

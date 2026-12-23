@@ -1,4 +1,5 @@
-import ACG
+import ACG.Geometry
+import ACG.Geometry.CAT0
 
 namespace ACGTest
 
@@ -9,3 +10,6 @@ example (d : ACG.Geometry.PseudoMetric (Fin 4)) (a b c o : Fin 4) :
 
 -- 审计入口：`geometry.star.three` 的公理依赖。
 #print axioms ACG.Geometry.star_three
+
+#print axioms ACG.Geometry.quadrilateral_of_squared_midpoints
+#print axioms ACG.Geometry.FourPorts.no_midpoint_embedding

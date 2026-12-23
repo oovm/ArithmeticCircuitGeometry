@@ -1,4 +1,4 @@
-import Mathlib
+import Mathlib.Basic.Real.Basic
 import ACG.Foundation.Order
 
 namespace ACG
@@ -11,8 +11,8 @@ class ResourceTheory (R : Type u) extends Monoid R, Preorder R where
 
 open ResourceTheory
 
-/-- 尺子（蓝图 §1 基本命题的前提）：单调、并行可加、在标准资源上归一化的实值读数。 -/
-structure Ruler (R : Type u) [ResourceTheory R] where
+/-- 熵函数：单调、并行可加、在标准资源上归一化的实值读数。 -/
+structure Entropy (R : Type u) [ResourceTheory R] where
   toFun : R → ℝ
   map_one' : toFun (1 : R) = 0
   map_U' : toFun U = 1
@@ -21,10 +21,10 @@ structure Ruler (R : Type u) [ResourceTheory R] where
 
 variable {R : Type u} [ResourceTheory R]
 
-instance : CoeFun (Ruler R) (fun _ => R → ℝ) := ⟨Ruler.toFun⟩
+instance : CoeFun (Entropy R) (fun _ => R → ℝ) := ⟨Entropy.toFun⟩
 
-namespace Ruler
-variable (S : Ruler R)
+namespace Entropy
+variable (S : Entropy R)
 
 theorem map_pow (x : R) : ∀ n : ℕ, S (x ^ n) = (n : ℝ) * S x := by
   intro n
@@ -58,6 +58,6 @@ theorem bounds_of_squeeze {X : R} {l u n : ℕ} (hn : 0 < n)
   refine ⟨(div_le_iff₀ (Nat.cast_pos.mpr hn)).mpr ?_, (le_div_iff₀ (Nat.cast_pos.mpr hn)).mpr ?_⟩ <;>
     linarith
 
-end Ruler
+end Entropy
 
 end ACG

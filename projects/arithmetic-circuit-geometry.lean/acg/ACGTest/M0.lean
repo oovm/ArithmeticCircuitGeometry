@@ -1,5 +1,12 @@
 import ACG
 
+-- Inspect the compiled transitive imports of the public core, not just its source header.
+run_cmd do
+  for name in (← Lean.getEnv).header.moduleNames do
+    if name == `Mathlib || [`ACG.Geometry, `ACG.Variational, `ACG.Applications, `ACG.All].any
+        (fun optional => optional.isPrefixOf name) then
+      throwError "unexpected dependency of the ACG core: {name}"
+
 open ACG Set
 
 namespace ACGTest
@@ -15,8 +22,8 @@ example : Spectrum Collapsed ⟨⟩ = ∅ := Collapsed.spectrum_empty
 -- 审计入口：以下 `#print axioms` 在 CI 中核对，只允许标准公理。
 #print axioms ACG.tendsto_log2_batch
 
-#print axioms ACG.ruler_eq_of_squeeze
+#print axioms ACG.entropy_eq_of_squeeze
 
-#print axioms ACG.TwoAxis.ruler_classification
+#print axioms ACG.TwoAxis.entropy_classification
 
 #print axioms ACG.Collapsed.spectrum_empty
