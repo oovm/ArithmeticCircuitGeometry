@@ -1,13 +1,10 @@
 # ACGN · 算术电路几何
 
-**[Markdown 教材目录](./chapters/README.md)** · [从导读开始](./chapters/00-interface.md) · [补充推导与习题](./notes/README.md) · [ATG 应用的论文导读](./notes/reading.md)
+[教材目录](./chapters/README.md) · [信息](./chapters/00-interface.md) · [信息学三定律](./chapters/05-conservation.md) · [补充推导](./notes/README.md) · [原始文献与论文导读](./notes/reading.md)
 
-第一次接触熵和熵谱，建议连读两节：
+从香农的预测实验进入[熵](./chapters/01b-entropy.md)。[白盒电路](./chapters/01-circuits.md)能沿着接线追踪每个输入，[黑盒电路](./chapters/02-spectrum.md)则要看接口允许哪些转换。[批处理](./chapters/00-batches.md)和[渐近分析](./chapters/00b-asymptotics.md)把取整误差与结构性散耗分开。回到同一套电路，[熵谱](./chapters/02b-spectrum.md)说明了保留不同方向的限制有什么用。
 
-1. [白盒电路与熵](./chapters/01-circuits.md)：从三根输出线出发，用双向转换算出唯一的熵值。
-2. [黑盒电路与熵谱](./chapters/02-spectrum.md)：从两条去程线和一条回程线出发，找出所有满足约定的熵函数。
-
-下面是证明状态与代码索引。`blueprint/index.json` 的 `chapter` 对应补充推导编号；教材中的应用和选读小节不改变定理编号。
+`blueprint/index.json` 的 `chapter` 对应补充推导编号。教材中的应用和选读小节不改变定理编号。
 
 ## 状态定义
 
