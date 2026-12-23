@@ -6,14 +6,14 @@ namespace ACG
 
 open ResourceTheory
 
-/-- 黑盒熵谱（蓝图 §3）：对同一资源取所有归一化熵函数的取值集合。 -/
+/-- 固定资源 `X` 的熵值集合（蓝图 §3）：让 `S` 遍历所有熵函数，收集 `S X`。 -/
 def Spectrum (R : Type u) [ResourceTheory R] (X : R) : Set ℝ :=
-  Set.range fun S : Entropy R => (S : R → ℝ) X
+  Set.range fun S : EntropyFunction R => (S : R → ℝ) X
 
-theorem mem_spectrum [ResourceTheory R] (S : Entropy R) (X : R) : S X ∈ Spectrum R X :=
+theorem mem_spectrum [ResourceTheory R] (S : EntropyFunction R) (X : R) : S X ∈ Spectrum R X :=
   ⟨S, rfl⟩
 
-/-- 谱的逐点夹逼：`U^{∥ l} ⊑ X^{∥ n} ⊑ U^{∥ u}` 给出每个谱点落在 `[l/n, u/n]`。
+/-- 谱的逐点夹逼：`U^{∥ l} ⊑ X^{∥ n} ⊑ U^{∥ u}` 给出每个熵值落在 `[l/n, u/n]`。
 有限上下确界的非空与有界另证，见 `algebra.collapse`。 -/
 theorem spectrum_bounds_of_squeeze [ResourceTheory R] {X : R} {l u n : ℕ} (hn : 0 < n)
     (hl : (U : R) ^ l ≤ X ^ n) (hu : X ^ n ≤ (U : R) ^ u) :
@@ -22,8 +22,8 @@ theorem spectrum_bounds_of_squeeze [ResourceTheory R] {X : R} {l u n : ℕ} (hn 
   exact S.bounds_of_squeeze hn hl hu
 
 /-- 若 `U ∥ U ⊑ U`，则任何熵函数都会给出 `2 ≤ 1`，故熵函数不存在。 -/
-theorem not_nonempty_entropy_of_U_sq_le [ResourceTheory R] (h : (U : R) * U ≤ U) :
-    ¬ Nonempty (Entropy R) := by
+theorem not_nonempty_entropyFunction_of_U_sq_le [ResourceTheory R] (h : (U : R) * U ≤ U) :
+    ¬ Nonempty (EntropyFunction R) := by
   rintro ⟨S⟩
   have := S.monotone' h
   rw [S.map_mul', S.map_U'] at this
@@ -36,7 +36,7 @@ theorem spectrum_empty_of_U_sq_le [ResourceTheory R] (h : (U : R) * U ≤ U) (X 
   rw [Spectrum, Set.mem_range]
   constructor
   · rintro ⟨S, -⟩
-    exact absurd ⟨S⟩ (not_nonempty_entropy_of_U_sq_le h)
+    exact absurd ⟨S⟩ (not_nonempty_entropyFunction_of_U_sq_le h)
   · intro hs
     exact hs.elim
 
@@ -115,7 +115,7 @@ lemma pow_base_right (n : ℕ) : ((⟨0, 1⟩ : TwoAxis) ^ n) = ⟨0, n⟩ := by
   | succ n ih => rw [pow_succ, ih]; rfl
 
 /-- 加权熵函数：`S t (a, b) = t * a + (1 − t) * b`，`t ∈ [0, 1]`。 -/
-def weightedEntropy (t : ℝ) (ht : t ∈ Set.Icc 0 1) : Entropy TwoAxis where
+def weightedEntropyFunction (t : ℝ) (ht : t ∈ Set.Icc 0 1) : EntropyFunction TwoAxis where
   toFun := fun p => t * p.left + (1 - t) * p.right
   map_one' := by
     show t * (0 : ℕ) + (1 - t) * 0 = 0
@@ -132,9 +132,9 @@ def weightedEntropy (t : ℝ) (ht : t ∈ Set.Icc 0 1) : Entropy TwoAxis where
     push_cast
     ring
 
-/-- 熵函数完全分类（`spectrum.two-axis`，蓝图 §3）：两轴模型上的归一化加性单调读数
+/-- 熵函数完全分类（`spectrum.two-axis`，蓝图 §3）：两轴模型上的归一化可加单调函数
 恰为加权熵函数族。 -/
-theorem entropy_classification (S : Entropy TwoAxis) :
+theorem entropyFunction_classification (S : EntropyFunction TwoAxis) :
     ∃ t ∈ Set.Icc (0 : ℝ) 1, ∀ p : TwoAxis, S p = t * p.left + (1 - t) * p.right := by
   use S ⟨1, 0⟩
   constructor
@@ -167,7 +167,7 @@ theorem spectrum_twoAxis_fst : Spectrum TwoAxis ⟨2, 1⟩ = Set.Icc 1 2 := by
   rw [Spectrum, Set.mem_range]
   constructor
   · rintro ⟨S, rfl⟩
-    obtain ⟨t, ht, hf⟩ := entropy_classification S
+    obtain ⟨t, ht, hf⟩ := entropyFunction_classification S
     have hval : (S : TwoAxis → ℝ) ⟨2, 1⟩ = 1 + t := by
       rw [hf]
       show t * (2 : ℕ) + (1 - t) * 1 = 1 + t
@@ -177,7 +177,7 @@ theorem spectrum_twoAxis_fst : Spectrum TwoAxis ⟨2, 1⟩ = Set.Icc 1 2 := by
     exact ⟨by linarith [ht.1], by linarith [ht.2]⟩
   · intro hs
     obtain ⟨h1, h2⟩ := hs
-    use weightedEntropy (s - 1) ⟨by linarith, by linarith⟩
+    use weightedEntropyFunction (s - 1) ⟨by linarith, by linarith⟩
     show (s - 1) * (2 : ℕ) + (1 - (s - 1)) * 1 = s
     push_cast
     ring
@@ -188,7 +188,7 @@ theorem spectrum_twoAxis_snd : Spectrum TwoAxis ⟨1, 2⟩ = Set.Icc 1 2 := by
   rw [Spectrum, Set.mem_range]
   constructor
   · rintro ⟨S, rfl⟩
-    obtain ⟨t, ht, hf⟩ := entropy_classification S
+    obtain ⟨t, ht, hf⟩ := entropyFunction_classification S
     have hval : (S : TwoAxis → ℝ) ⟨1, 2⟩ = 2 - t := by
       rw [hf]
       show t * (1 : ℕ) + (1 - t) * 2 = 2 - t
@@ -198,17 +198,17 @@ theorem spectrum_twoAxis_snd : Spectrum TwoAxis ⟨1, 2⟩ = Set.Icc 1 2 := by
     exact ⟨by linarith [ht.2], by linarith [ht.1]⟩
   · intro hs
     obtain ⟨h1, h2⟩ := hs
-    use weightedEntropy (2 - s) ⟨by linarith, by linarith⟩
+    use weightedEntropyFunction (2 - s) ⟨by linarith, by linarith⟩
     show (2 - s) * (1 : ℕ) + (1 - (2 - s)) * 2 = s
     push_cast
     ring
 
 /-- 端点冲突（ACGN 第 2 讲）：两资源谱相同，但 `t = 0` 与 `t = 1` 处胜负相反。 -/
 theorem weighted_endpoint_conflict :
-    (weightedEntropy 0 ⟨by norm_num, by norm_num⟩) ⟨2, 1⟩ <
-      (weightedEntropy 0 ⟨by norm_num, by norm_num⟩) ⟨1, 2⟩ ∧
-    (weightedEntropy 1 ⟨by norm_num, by norm_num⟩) ⟨2, 1⟩ >
-      (weightedEntropy 1 ⟨by norm_num, by norm_num⟩) ⟨1, 2⟩ := by
+    (weightedEntropyFunction 0 ⟨by norm_num, by norm_num⟩) ⟨2, 1⟩ <
+      (weightedEntropyFunction 0 ⟨by norm_num, by norm_num⟩) ⟨1, 2⟩ ∧
+    (weightedEntropyFunction 1 ⟨by norm_num, by norm_num⟩) ⟨2, 1⟩ >
+      (weightedEntropyFunction 1 ⟨by norm_num, by norm_num⟩) ⟨1, 2⟩ := by
   constructor
   · show (0 : ℝ) * 2 + (1 - 0) * 1 < 0 * 1 + (1 - 0) * 2
     norm_num

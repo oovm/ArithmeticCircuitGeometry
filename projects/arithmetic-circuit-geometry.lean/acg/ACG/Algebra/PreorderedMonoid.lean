@@ -11,8 +11,9 @@ class ResourceTheory (R : Type u) extends Monoid R, Preorder R where
 
 open ResourceTheory
 
-/-- 熵函数：单调、并行可加、在标准资源上归一化的实值读数。 -/
-structure Entropy (R : Type u) [ResourceTheory R] where
+/-- 熵函数：实值函数及其单调性、并行可加性和归一化的证明。
+`S : EntropyFunction R` 是函数，`S X : ℝ` 是它在资源 `X` 上的熵值。 -/
+structure EntropyFunction (R : Type u) [ResourceTheory R] where
   toFun : R → ℝ
   map_one' : toFun (1 : R) = 0
   map_U' : toFun U = 1
@@ -21,10 +22,10 @@ structure Entropy (R : Type u) [ResourceTheory R] where
 
 variable {R : Type u} [ResourceTheory R]
 
-instance : CoeFun (Entropy R) (fun _ => R → ℝ) := ⟨Entropy.toFun⟩
+instance : CoeFun (EntropyFunction R) (fun _ => R → ℝ) := ⟨EntropyFunction.toFun⟩
 
-namespace Entropy
-variable (S : Entropy R)
+namespace EntropyFunction
+variable (S : EntropyFunction R)
 
 theorem map_pow (x : R) : ∀ n : ℕ, S (x ^ n) = (n : ℝ) * S x := by
   intro n
@@ -58,6 +59,6 @@ theorem bounds_of_squeeze {X : R} {l u n : ℕ} (hn : 0 < n)
   refine ⟨(div_le_iff₀ (Nat.cast_pos.mpr hn)).mpr ?_, (le_div_iff₀ (Nat.cast_pos.mpr hn)).mpr ?_⟩ <;>
     linarith
 
-end Entropy
+end EntropyFunction
 
 end ACG

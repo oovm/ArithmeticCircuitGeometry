@@ -15,7 +15,7 @@ inductive SimulClosure {R : Type u} [ResourceTheory R] (G : R → R → Prop) : 
 
 /-- 单调性提升（蓝图 §1 基本命题的生成推导形式）：熵函数对每条原语单调，
 则对整个闭包单调——"对所有协议验证"归结为"对生成规则验证"。 -/
-theorem entropy_monotone_closure {R : Type u} [ResourceTheory R] (S : Entropy R)
+theorem entropy_monotone_closure {R : Type u} [ResourceTheory R] (S : EntropyFunction R)
     {G : R → R → Prop} (hG : ∀ x y, G x y → S x ≤ S y) :
     ∀ x y, SimulClosure G x y → S x ≤ S y := by
   intro x y h
@@ -34,7 +34,7 @@ theorem entropy_monotone_closure {R : Type u} [ResourceTheory R] (S : Entropy R)
 合法谱读数满足三角不等式 `S C_pr ≤ S C_pq + S C_qr`。
 原语 `C_pr ⊑ C_pq ∥ C_qr` 在信道模型上的单调性验证归协议语义层；
 单轮同步且不能先等第一条消息再转发时，该原语不成立，不可套用本推论。 -/
-theorem routing_spectrum_le {R : Type u} [ResourceTheory R] {α : Type v} (S : Entropy R)
+theorem routing_spectrum_le {R : Type u} [ResourceTheory R] {α : Type v} (S : EntropyFunction R)
     (C : α → α → R) (hrelay : ∀ p q r : α, C p r ≤ C p q * C q r) (p q r : α) :
     S (C p r) ≤ S (C p q) + S (C q r) := by
   have h := S.monotone' (hrelay p q r)

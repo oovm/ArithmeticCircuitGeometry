@@ -24,6 +24,6 @@ example : Spectrum Collapsed ⟨⟩ = ∅ := Collapsed.spectrum_empty
 
 #print axioms ACG.entropy_eq_of_squeeze
 
-#print axioms ACG.TwoAxis.entropy_classification
+#print axioms ACG.TwoAxis.entropyFunction_classification
 
 #print axioms ACG.Collapsed.spectrum_empty

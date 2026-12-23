@@ -37,12 +37,12 @@ def crossing (a b : Bool) : ℕ := if a = b then 0 else 1
 def link (p q : Port) : TwoAxis := ⟨crossing p.1 q.1, crossing p.2 q.2⟩
 
 /-- A normalized additive monotone of the two independent counts. -/
-noncomputable def mean : Entropy TwoAxis :=
-  TwoAxis.weightedEntropy (1 / 2) ⟨by norm_num, by norm_num⟩
+noncomputable def mean : EntropyFunction TwoAxis :=
+  TwoAxis.weightedEntropyFunction (1 / 2) ⟨by norm_num, by norm_num⟩
 
 private theorem length_eq (p q : Port) :
     mean (link p q) = ((crossing p.1 q.1 : ℝ) + crossing p.2 q.2) / 2 := by
-  simp [mean, TwoAxis.weightedEntropy, link]
+  simp [mean, TwoAxis.weightedEntropyFunction, link]
   ring
 
 private theorem cross_triangle (x y z : Bool) :
