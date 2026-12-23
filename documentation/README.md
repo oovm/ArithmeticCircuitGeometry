@@ -4,6 +4,8 @@
 
 从香农的预测实验进入[熵](./chapters/01b-entropy.md)。[白盒电路](./chapters/01-circuits.md)能沿着接线追踪每个输入，[黑盒电路](./chapters/02-spectrum.md)则要看接口允许哪些转换。[批处理](./chapters/00-batches.md)和[渐近分析](./chapters/00b-asymptotics.md)把取整误差与结构性散耗分开。回到同一套电路，[熵谱](./chapters/02b-spectrum.md)说明了保留不同方向的限制有什么用。
 
+第二部分从[单向判等](./chapters/03-ports-and-protocols.md)出发，沿着[转发协议](./chapters/04-relay.md)和[比较树](./chapters/06-optimization.md)追踪每一步能看到的记录，由此讲到[信息学三定律](./chapters/05-conservation.md)。第三部分从[度量空间](./chapters/07-geometry.md)进入[张量渐近谱](./chapters/08-tensor-geometry.md)和[算术张量几何](./chapters/09-arithmetic-tensors.md)，再看[数论应用](./notes/reading.md#09b-powerful)。第四部分回到比较树，用[条件熵](./chapters/12-dynamics.md)分析每次提问的作用。
+
 `blueprint/index.json` 的 `chapter` 对应补充推导编号。教材中的应用和选读小节不改变定理编号。
 
 ## 状态定义
