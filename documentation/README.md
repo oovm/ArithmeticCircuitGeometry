@@ -1,21 +1,13 @@
-# ACGN · 消息走了多远
+# ACGN · 算术电路几何
 
-**[翻开四册故事](./chapters/README.md)**　从[海上亮了三盏灯](./chapters/00-interface.md)开始，或直接去找[画不出的渡口](./chapters/07-geometry.md)、[八和九在等谁](./chapters/09b-powerful.md)、[第一把钥匙就开了门](./chapters/12-dynamics.md)。
+**[Markdown 教材目录](./chapters/README.md)** · [从导读开始](./chapters/00-interface.md) · [补充推导与习题](./notes/README.md) · [ATG 应用的论文导读](./notes/reading.md)
 
-[再算一步](./notes/README.md)保留原来的数学推演、习题与实验。[故事背后的论文](./notes/reading.md)逐篇说明第三册所用的研究结果。下面的资料供需要核对定义、证明和形式化状态的读者使用。
+第一次接触熵和熵谱，建议连读两节：
 
-## 书名、主题和定理索引
+1. [白盒电路与熵](./chapters/01-circuits.md)：从三根输出线出发，用双向转换算出唯一的熵值。
+2. [黑盒电路与熵谱](./chapters/02-spectrum.md)：从两条去程线和一条回程线出发，找出所有满足约定的熵函数。
 
-| 册名 | 主题 | 书后推演 |
-| --- | --- | --- |
-| [一盏灯的极限](./chapters/00-interface.md) | 电路与代数 ACG | 序、0–6 |
-| [地图上没有的路](./chapters/07-geometry.md) | 度量几何与张量谱 | 7–8 |
-| [整数的另一张脸](./chapters/09-arithmetic-tensors.md) | ATG 与数论 | 9–11、论文出处 |
-| [再问一次](./chapters/12-dynamics.md) | 动态 ACG | 12–13 |
-
-第一册里，[《把电影倒过来放》](./chapters/01-circuits.md)讲白盒电路与熵，[《倒不过来的那根线》](./chapters/02-spectrum.md)讲黑盒电路与熵谱。前一篇看两种记录怎样互相还原，后一篇看为什么一条去程线不能替代一条回程线。
-
-`blueprint/index.json` 中的 `chapter` 是书后推演编号。正文标题、主题、推演编号与 Lean 声明分别维护，定理以 Blueprint ID 标识。阅读顺序不规定 Lean 的导入顺序。
+下面是证明状态与代码索引。`blueprint/index.json` 的 `chapter` 对应补充推导编号；教材中的应用和选读小节不改变定理编号。
 
 ## 状态定义
 
@@ -32,7 +24,7 @@ ID，但不改变证明状态。
 ## 索引
 
 - [blueprint/index.json](./blueprint/index.json)：机器可读的定理索引。
-- [chapters/README.md](./chapters/README.md)：四册故事目录。
+- [chapters/README.md](./chapters/README.md)：教材目录。
 - [references.bib](./references.bib)：文献库。
 
 ## 按问题导入

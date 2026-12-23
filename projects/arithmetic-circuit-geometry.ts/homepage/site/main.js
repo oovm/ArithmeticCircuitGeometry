@@ -59,7 +59,7 @@ document.getElementById("sweep-body").innerHTML = `
 
 document.getElementById("blueprint-body").innerHTML = `
   <table>
-    <thead><tr><th>ID</th><th>状态</th><th>Lean 声明</th><th>书后推演</th></tr></thead>
+    <thead><tr><th>ID</th><th>状态</th><th>Lean 声明</th><th>补充推导</th></tr></thead>
     <tbody>
       ${blueprint.theorems
         .slice()
