@@ -14,8 +14,8 @@ theorem carry_eq_bilinear (a b c : ZMod 2) :
   decide
 
 /-- 守恒恒等式（蓝图 §5，M2 验收"逐步求和与首末值一致"）：
-三个输入位之和 = 和位 + 2 × 进位位。丢弃进位即损失 `2 · carry` 的信息，
-重复观察同一个丢弃位不会重复累加——右边只出现一次。 -/
+三个输入位之和 = 和位 + 2 × 进位位。`2 · carry` 是进位对整数和的贡献。
+能否恢复原输入要检查输出是否为单射，不能从数值等式推算丢失的比特数。 -/
 theorem bit_sum_conservation (a b c : Bool) :
     (if a then 1 else 0) + (if b then 1 else 0) + (if c then 1 else 0) =
       (if a ^^ b ^^ c then 1 else 0) + 2 * (if majority a b c then 1 else 0) := by

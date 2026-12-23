@@ -22,11 +22,25 @@ ID，但不改变证明状态。
 - [chapters/README.md](./chapters/README.md)：讲义目录与锚点。
 - [references.bib](./references.bib)：文献库。
 
+## 按问题导入
+
+`import ACG` 提供基础、资源代数、协议和有限链。只处理可见记录与恢复条件可用 `ACG.Protocol.Observation`。`Entropy` 表示指定操作下的归一化可加单调函数。`Spectrum R X` 是这些函数在同一对象上的取值集合。
+
+| 需要的结论 | 另行导入 |
+| --- | --- |
+| 两方精确判等 | `ACG.Applications.Equality` |
+| 伪度量上的三端中转界 | `ACG.Geometry` |
+| 平方中点条件和四端反例 | `ACG.Geometry.CAT0` |
+| 有限候选中能否找到全局最优协议 | `ACG.Variational` |
+| 锚定坐标盒上的连续极值 | `ACG.Variational.CoordinateBox` |
+| 全部专题 | `ACG.All` |
+
 ## 复核方法
 
 ```shell
 # 在 projects/arithmetic-circuit-geometry.lean/acg 下
-lake build ACGTest        # 构建全部声明并打印公理依赖
+lake build +ACG           # 只构建默认入口及其依赖
+lake build ACGTest        # 包括导入边界、选读、应用和公理检查
 ```
 
 `ACGTest/M0.lean` 中的 `#print axioms` 输出只允许

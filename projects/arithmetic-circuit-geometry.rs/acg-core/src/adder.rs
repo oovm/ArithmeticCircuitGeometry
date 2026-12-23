@@ -1,12 +1,11 @@
-//! 全加器链的守恒模拟（蓝图 §5，M2 验收）。
+//! 逐级记录全加器的输入和与进位位置。
 //!
-//! 逐步求和与首末值一致：链上每步 `sum += a + b + carry_in` 的累计，
-//! 等于末状态 `(carry_out, result_bits)` 加丢弃位还原出的整数。
-//! 重复观察同一个丢弃位不会重复累加——读数与状态分离。
+//! `total` 将各次调用的三个输入位直接相加；`discarded` 按位置汇总进位的整数位权。
+//! 两种统计的权重不同，均不表示丢失的独立比特数。
 
 /// 单级全加器：`s = a ⊕ b ⊕ c`，`carry = majority(a, b, c)`。
 /// 进位同时给出算术形式 `(a+c)(b+c)+c`（`F₂` 上与多数一致，见 Lean
-/// `ACG.Applications.FullAdder.carry_eq_bilinear`）。
+/// `ACG.Applications.carry_eq_bilinear`）。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct FullAdder {
     pub sum: bool,
@@ -17,8 +16,8 @@ pub fn full_adder(a: bool, b: bool, c: bool) -> FullAdder {
     FullAdder { sum: a ^ b ^ c, carry: (a && b) || (b && c) || (a && c) }
 }
 
-/// 守恒账本：记录链上每个被丢弃进位的一次性读数。
-/// `observe` 幂等——同一丢弃位复制读数不重复累加。
+/// 记录每次调用的输入和与产生进位的位置。
+/// `discarded` 对每个出现过进位的位置只统计一次。
 #[derive(Debug, Default, Clone)]
 pub struct Ledger {
     total: u64,
@@ -30,7 +29,7 @@ impl Ledger {
         Self::default()
     }
 
-    /// 登记一位输入 `(a, b)` 与进位输入，返回本级输出；进位若被丢弃则记 2 的权重。
+    /// 登记输入 `(a, b, carry_in)`，返回本级输出；有进位时记下位置 `index`。
     pub fn step(&mut self, index: usize, a: bool, b: bool, carry_in: bool) -> FullAdder {
         let value = (a as u64) + (b as u64) + (carry_in as u64);
         self.total += value;
